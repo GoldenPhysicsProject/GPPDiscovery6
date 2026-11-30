@@ -28,3 +28,14 @@ Finite-sector PSD checks are separate: with the literal bump diagonal, narrow bu
 ## Labels
 
 Cross term computed exactly in the sector/bump abstraction; the diagonal `T_λ² = diag(w_λ)` assumption is refuted; Hecke `D`-closure by coupling is blocked in the banked normalisation; W-side `T_λ` existence remains equivalent to the open positivity `MI(λ)`/ARP. MI(λ) positivity, ARP, and RH remain open.
+
+## Bump-width crossover
+
+For the Gaussian \(L^2\)-normalised bump family, under reading A (\(G_{24}\) carries \(w_\lambda(2)\)), the crossover widths for the \(\{1,2,4\}\) Gram are:
+
+- \(\lambda=0.7\): \(\varepsilon^*=0.03145812308\), with \(D=1.671087051\), \(K_2=-1.122724455\), and \(K_4=-0.162475993\); the crossing is on the symmetric branch.
+- \(\lambda=1.3\): \(\varepsilon^*=0.1236674845\), with \(D=0.108462087\), \(K_2=0.040873843\), and \(K_4=0.108462087\); the crossing is on the \(D-K_4\) branch.
+
+Below \(\varepsilon^*\), the Gram is PSD in the scanned narrow regime; above \(\varepsilon^*\), it is indefinite. The \(D\)-gap stays open at both crossovers: the \(44\) entry overshoots \(h_4\) (\(1.008132859\) at \(\lambda=0.7\); \(0.065123376\) at \(\lambda=1.3\)). Equality \(D=h_4\) occurs only at larger widths, \(\varepsilon=0.04887849934\) and \(\varepsilon=0.1375444633\), where \(\lambda_{\min}\) is already negative (\(-0.261212689\) and \(-0.065582349\), respectively).
+
+The diagonal has asymptotic \(D=2\log(1/\varepsilon)-5.639264159\ldots+O(\varepsilon)\); the crossover roots used the full Weil integral, not only the asymptotic. This finite PSD crossover does not establish all-width contractivity \(\|C_N f\|^2\le B_N(f)\). Labels remain exact: this is a model-internal finite-sector computation, and finite PSD does not prove \(MI(\lambda)\), ARP, or RH.
