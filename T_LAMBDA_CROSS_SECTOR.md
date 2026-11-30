@@ -39,3 +39,13 @@ For the Gaussian \(L^2\)-normalised bump family, under reading A (\(G_{24}\) car
 Below \(\varepsilon^*\), the Gram is PSD in the scanned narrow regime; above \(\varepsilon^*\), it is indefinite. The \(D\)-gap stays open at both crossovers: the \(44\) entry overshoots \(h_4\) (\(1.008132859\) at \(\lambda=0.7\); \(0.065123376\) at \(\lambda=1.3\)). Equality \(D=h_4\) occurs only at larger widths, \(\varepsilon=0.04887849934\) and \(\varepsilon=0.1375444633\), where \(\lambda_{\min}\) is already negative (\(-0.261212689\) and \(-0.065582349\), respectively).
 
 The diagonal has asymptotic \(D=2\log(1/\varepsilon)-5.639264159\ldots+O(\varepsilon)\); the crossover roots used the full Weil integral, not only the asymptotic. This finite PSD crossover does not establish all-width contractivity \(\|C_N f\|^2\le B_N(f)\). Labels remain exact: this is a model-internal finite-sector computation, and finite PSD does not prove \(MI(\lambda)\), ARP, or RH.
+
+## PSD + \(D=h_4\) flip window
+
+The computation script `bump_crossover.py` reproduces the crossover and equality-width values above: \(\varepsilon^*=0.031458123084777\) and \(0.12366748451381\), with equality widths \(0.04887849934136\) (\(\lambda_{\min}=-0.261212688622\)) and \(0.13754446331195\) (\(\lambda_{\min}=-0.0655823487319\)), at \(\lambda=0.7\) and \(1.3\), respectively.
+
+PSD together with \(D=h_4\) is not impossible on \(\{1,2,4\}\). Numerically, the flip window is \(\lambda\in(1.1025141996912,\,1.2701771545491)\). At \(\lambda=1.2\), \(\varepsilon_{eq}=0.11399634124374<\varepsilon^*=0.12684863171576\) and \(\lambda_{\min}=+0.118750282633\), with \(h_4=0.1475157723\), \(K_2=-0.02519780523\), and \(K_4=0.01537972706\).
+
+The following reduction is proved by exact algebra: at \(D=h_4\), PSD is equivalent to \(K_4\le h_4\) and \(2K_2^2\le h_4(h_4+K_4)\). Also proved: any sector set containing \(\{1,2,4\}\) as a principal submatrix inherits indefiniteness when the triple fails. Larger sectors nevertheless break again at \(\lambda=1.2\) in the numerical scan; for example, \(\{1,2,4,8\}\) has \(\lambda_{\min}\approx-2.14\).
+
+Open: a rigorous interval-arithmetic proof of the counterexample and an analytic failure proof for \(\lambda<\lambda_a=1.1025141996912\). This finite counterexample does not establish all-width contractivity \(\|C_N f\|^2\le B_N(f)\). Labels remain exact: the flip-window values are finite model-internal computations, and they do not prove \(MI(\lambda)\), ARP, or RH.
