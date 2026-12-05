@@ -1,0 +1,71 @@
+E15 G3 out-of-sample envelope test -- NUMERICAL only (GRH(E) track)
+BSD is OPEN; constrained min >= r_an is GRH(E)-conditional.
+Pre-registered envelope: epsilon_heur(L,N) = 6*(log N)*exp(-2.5L) (Phase 14 fit).
+Verdict rule: any err > epsilon_heur kills the envelope.
+
+== 14a5 (LMFDB 14.a1)  N=14 logN=2.6391 r_an=0 (LMFDB page, read 2026-12-05)
+   a_p brute-force cross-check (p<=100, bad p<=1000): True
+   a_p (p<=23): {2: -1, 3: -2, 5: 0, 7: 1, 11: 0, 13: -4, 17: 6, 19: 2, 23: 0}
+   L=1.5 dim=3 lambda_min=+1.326785e-03 constrained_min=0.0008162911 err=+8.162911e-04 epsilon_heur=3.723881e-01 err/eps=0.0022 refined_delta=4.09e-09
+   L=2.5 dim=5 lambda_min=+2.068027e-04 constrained_min=0.0000696488 err=+6.964881e-05 epsilon_heur=3.056747e-02 err/eps=0.0023 refined_delta=5.51e-10
+   L=3.5 dim=7 lambda_min=+2.549176e-05 constrained_min=0.0000054765 err=+5.476510e-06 epsilon_heur=2.509131e-03 err/eps=0.0022 refined_delta=1.44e-10
+   L=4.5 dim=9 lambda_min=+4.820920e-06 constrained_min=0.0000008921 err=+8.921194e-07 epsilon_heur=2.059620e-04 err/eps=0.0043 refined_delta=2.98e-11
+   L=5.5 dim=11 lambda_min=+3.606030e-06 constrained_min=0.0000005314 err=+5.314465e-07 epsilon_heur=1.690639e-05 err/eps=0.0314 refined_delta=1.28e-11
+   strictly decreasing err: True
+
+== 26a2 (LMFDB 26.a1)  N=26 logN=3.2581 r_an=0 (LMFDB page, read 2026-12-05)
+   a_p brute-force cross-check (p<=100, bad p<=1000): True
+   a_p (p<=23): {2: -1, 3: 1, 5: -3, 7: -1, 11: 6, 13: 1, 17: -3, 19: 2, 23: 0}
+   L=1.5 dim=3 lambda_min=+1.104011e-03 constrained_min=0.0007180124 err=+7.180124e-04 epsilon_heur=4.597385e-01 err/eps=0.0016 refined_delta=4.68e-09
+   L=2.5 dim=5 lambda_min=+2.650836e-04 constrained_min=0.0000835781 err=+8.357811e-05 epsilon_heur=3.773764e-02 err/eps=0.0022 refined_delta=5.24e-10
+   L=3.5 dim=7 lambda_min=+3.249147e-05 constrained_min=0.0000071609 err=+7.160914e-06 epsilon_heur=3.097694e-03 err/eps=0.0023 refined_delta=1.24e-10
+   L=4.5 dim=9 lambda_min=+1.583327e-05 constrained_min=0.0000029470 err=+2.947006e-06 epsilon_heur=2.542742e-04 err/eps=0.0116 refined_delta=3.29e-11
+   L=5.5 dim=11 lambda_min=+1.263293e-05 constrained_min=0.0000017291 err=+1.729053e-06 epsilon_heur=2.087210e-05 err/eps=0.0828 refined_delta=1.63e-11
+   strictly decreasing err: True
+
+== 43a1 (LMFDB 43.a1)  N=43 logN=3.7612 r_an=1 (LMFDB page, read 2026-12-05)
+   a_p brute-force cross-check (p<=100, bad p<=1000): True
+   a_p (p<=23): {2: -2, 3: -2, 5: -4, 7: 0, 11: 3, 13: -5, 17: -3, 19: -2, 23: -1}
+   L=1.5 dim=3 lambda_min=+1.535273e-01 constrained_min=1.0012707357 err=+1.270736e-03 epsilon_heur=5.307297e-01 err/eps=0.0024 refined_delta=6.25e-09
+   L=2.5 dim=5 lambda_min=+4.076625e-03 constrained_min=1.0000653961 err=+6.539607e-05 epsilon_heur=4.356495e-02 err/eps=0.0015 refined_delta=4.92e-10
+   L=3.5 dim=7 lambda_min=+1.530838e-03 constrained_min=1.0000134514 err=+1.345143e-05 epsilon_heur=3.576029e-03 err/eps=0.0038 refined_delta=1.33e-10
+   L=4.5 dim=9 lambda_min=+5.878853e-04 constrained_min=1.0000016689 err=+1.668861e-06 epsilon_heur=2.935383e-04 err/eps=0.0057 refined_delta=4.42e-11
+   L=5.5 dim=11 lambda_min=+4.217479e-04 constrained_min=1.0000002811 err=+2.811080e-07 epsilon_heur=2.409509e-05 err/eps=0.0117 refined_delta=1.23e-11
+   strictly decreasing err: True
+
+== 53a1 (LMFDB 53.a1)  N=53 logN=3.9703 r_an=1 (LMFDB page, read 2026-12-05)
+   a_p brute-force cross-check (p<=100, bad p<=1000): True
+   a_p (p<=23): {2: -1, 3: -3, 5: 0, 7: -4, 11: 0, 13: -3, 17: -3, 19: -5, 23: 7}
+   L=1.5 dim=3 lambda_min=+1.964882e-01 constrained_min=1.0017174163 err=+1.717416e-03 epsilon_heur=5.602339e-01 err/eps=0.0031 refined_delta=6.43e-09
+   L=2.5 dim=5 lambda_min=+7.266650e-03 constrained_min=1.0000980672 err=+9.806721e-05 epsilon_heur=4.598680e-02 err/eps=0.0021 refined_delta=4.96e-10
+   L=3.5 dim=7 lambda_min=+1.342904e-03 constrained_min=1.0000081793 err=+8.179264e-06 epsilon_heur=3.774826e-03 err/eps=0.0022 refined_delta=1.12e-10
+   L=4.5 dim=9 lambda_min=+4.699364e-04 constrained_min=1.0000035958 err=+3.595754e-06 epsilon_heur=3.098566e-04 err/eps=0.0116 refined_delta=3.12e-11
+   L=5.5 dim=11 lambda_min=+9.211007e-05 constrained_min=1.0000010145 err=+1.014484e-06 epsilon_heur=2.543458e-05 err/eps=0.0399 refined_delta=3.35e-11
+   strictly decreasing err: True
+
+== 61a1 (LMFDB 61.a1)  N=61 logN=4.1109 r_an=1 (LMFDB page, read 2026-12-05)
+   a_p brute-force cross-check (p<=100, bad p<=1000): True
+   a_p (p<=23): {2: -1, 3: -2, 5: -3, 7: 1, 11: -5, 13: 1, 17: 4, 19: -4, 23: -9}
+   L=1.5 dim=3 lambda_min=+2.977556e-01 constrained_min=1.0014252694 err=+1.425269e-03 epsilon_heur=5.800709e-01 err/eps=0.0025 refined_delta=6.33e-09
+   L=2.5 dim=5 lambda_min=+7.831691e-03 constrained_min=1.0000882166 err=+8.821658e-05 epsilon_heur=4.761512e-02 err/eps=0.0019 refined_delta=5.36e-10
+   L=3.5 dim=7 lambda_min=+1.694901e-03 constrained_min=1.0000108133 err=+1.081332e-05 epsilon_heur=3.908487e-03 err/eps=0.0028 refined_delta=1.01e-10
+   L=4.5 dim=9 lambda_min=+3.223762e-04 constrained_min=1.0000069698 err=+6.969774e-06 epsilon_heur=3.208282e-04 err/eps=0.0217 refined_delta=4.53e-11
+   L=5.5 dim=11 lambda_min=+7.656354e-05 constrained_min=1.0000017078 err=+1.707838e-06 epsilon_heur=2.633518e-05 err/eps=0.0649 refined_delta=6.64e-11
+   strictly decreasing err: True
+
+== 433a1 (LMFDB 433.a1)  N=433 logN=6.0707 r_an=2 (LMFDB page, read 2026-12-05)
+   a_p brute-force cross-check (p<=100, bad p<=1000): True
+   a_p (p<=23): {2: -1, 3: -2, 5: -4, 7: -3, 11: -4, 13: -5, 17: -3, 19: -4, 23: 8}
+   L=1.5 dim=3 lambda_min=+1.199659e+00 constrained_min=2.0056868227 err=+5.686823e-03 epsilon_heur=8.566204e-01 err/eps=0.0066 refined_delta=5.77e-09
+   L=2.5 dim=5 lambda_min=+1.398225e-02 constrained_min=2.0001563005 err=+1.563005e-04 epsilon_heur=7.031568e-02 err/eps=0.0022 refined_delta=6.08e-10
+   L=3.5 dim=7 lambda_min=+3.069083e-03 constrained_min=2.0000167124 err=+1.671241e-05 epsilon_heur=5.771863e-03 err/eps=0.0029 refined_delta=1.52e-10
+   L=4.5 dim=9 lambda_min=+2.371503e-04 constrained_min=2.0000068587 err=+6.858710e-06 epsilon_heur=4.737834e-04 err/eps=0.0145 refined_delta=4.17e-11
+   L=5.5 dim=11 lambda_min=+1.340450e-04 constrained_min=2.0000023190 err=+2.319006e-06 epsilon_heur=3.889051e-05 err/eps=0.0596 refined_delta=3.97e-11
+   strictly decreasing err: True
+
+== Verdict
+   worst err/epsilon_heur = 0.0828 at 26a2, L=5.5
+   No err exceeds epsilon_heur on these six out-of-sample curves.
+   The envelope survives this test as a HEURISTIC sample envelope only;
+   it is not a theorem, and an untested curve could still violate it.
+   NUMERICAL either way; nothing here bounds rank.
