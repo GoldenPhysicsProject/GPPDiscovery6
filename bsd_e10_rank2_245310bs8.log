@@ -1,0 +1,53 @@
+E10 rank-2 joint falsifier on 245310bs8 -- NUMERICAL only
+BSD is OPEN; this checks machinery + saturation vs tabulated Sha.
+
+Candidate pinned firsthand: LMFDB 245310.bs1 (Cremona 245310bs8),
+analytic Sha = 4 (rounded) on the curve page itself.
+
+P1 on E: True, P2 on E: True, P1+P2 on E: True
+torsion point on E: True, 2T = O: True (order 2, |tors|^2 = 4)
+minimal discriminant = 744424937118785084494410, short-model discriminant = 1620451053598082105707699178741760
+a_p (p<=23): {2: 1, 3: -1, 5: 1, 7: 0, 11: -4, 13: 1, 17: 1, 19: -4, 23: -8}
+a_p brute-force cross-check (p<=23 and p=37): True
+bad-prime a_p: {2: 1, 3: -1, 5: 1, 13: 1, 17: 1, 37: 1} (split 2,5,13,17,37 -> +1; nonsplit 3 -> -1)
+p=2: ord_p(Delta)=1, a_p=1, c_p computed=1, tabulated=1
+p=3: ord_p(Delta)=32, a_p=-1, c_p computed=2, tabulated=2
+p=5: ord_p(Delta)=1, a_p=1, c_p computed=1, tabulated=1
+p=13: ord_p(Delta)=1, a_p=1, c_p computed=1, tabulated=1
+p=17: ord_p(Delta)=4, a_p=1, c_p computed=4, tabulated=4
+p=37: ord_p(Delta)=1, a_p=1, c_p computed=1, tabulated=1
+prod c_p = 8 (all six computed; semistable, no tabulated Tamagawa input)
+
+L(E,1)   = -7.7774369e-46  (expect 0, analytic rank 2)
+L'(E,1)  = 5.5072503e-5  (expect 0)
+L''(E,1)/2 stencil h=1/64: 19.0979790292455
+L''(E,1)/2 stencil h=1/128: 19.0980365511846
+L''(E,1)/2 Richardson: 19.0980403859806 (spread 5.75e-5)
+tabulated L^(2)(E,1)/2! = 19.098040384532205785489220757 (LMFDB, cross-check only)
+
+roots e1,e2,e3 = ['-962886.0', '-961678.434890356', '1924564.43489036'] (oval width 1207.57)
+oval piece = 0.00184900471554449, identity piece = 0.00184900471554449
+Omega_E = 6*(oval+ident) = 0.0221880565865338
+Omega_E minimal-model cross-check = 0.0221880565865338
+tabulated Omega_E = 0.022188056586533824297245062656 (LMFDB, cross-check only)
+
+doubling heights h_n = log H(x(2^n P))/4^n:
+  n=0: P1 13.777486728260  P2 17.668484247630  P1+P2 18.054758965221
+  n=1: P1 8.102877888354  P2 14.822438621019  P1+P2 15.626438809042
+  n=2: P1 8.127773217626  P2 14.853563893576  P1+P2 15.626439124059
+  n=3: P1 8.152716252867  P2 14.877019729280  P1+P2 15.626440393291
+  n=4: P1 8.152718782343  P2 14.877083945000  P1+P2 15.626445614441
+  n=5: P1 8.152729651655  P2 14.877376613717  P1+P2 15.626468594027
+  n=6: P1 8.152779993757  P2 14.877771801415  P1+P2 15.626569936746
+  n=7: P1 8.152873350614  P2 14.877771802007  P1+P2 15.626666650269
+Gram matrix: [[8.152873350614, -3.701989251176], [-3.701989251176, 14.877771802007]]
+height truncation scale per height ~ 4.31e-04
+Reg_E = det Gram = 107.591864825274 +- 1.47e-02
+tabulated Reg = 107.59189470948875628595780545 (LMFDB, cross-check only)
+tabulated hhat(P1) = 8.1528756000096812796898671360, hhat(P2) = 14.877772111120391562714705881
+
+Q = [L''(E,1)/2]*|tors|^2/(Omega_E*Reg*prod c_p) = 4.00000111132472
+height-truncation relative error ~ 1.37e-04 -> Q uncertainty ~ 5.47e-04
+Q = 4 iff BSD identity holds with |Sha| = 4 and the basis saturated;
+Q = 16 or 1 would expose lattice index 2; off 4 by a non-square
+factor would expose an off-diagonal pairing error.
