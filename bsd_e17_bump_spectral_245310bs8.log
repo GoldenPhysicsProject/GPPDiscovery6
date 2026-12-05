@@ -1,0 +1,39 @@
+E17 bump-kernel spectral assignment -- NUMERICAL only
+BSD is OPEN; this tests pairing identity (c) for one fixed phi,
+not containment (d). No BSD progress is claimed.
+
+PRE-REGISTERED phi: triangular bump W=0.5; finite places only; tolerance 1e-06
+
+validation Q_E(single bump at 0): here 3.393621891337  E2 3.399252397845  diff 5.631e-03
+
+coeffs P1: p=2:0.693147181, p=3:1.098612289, p=17:-1.416606672
+coeffs P2: p=2:0.693147181, p=3:1.098612289, p=7:1.945910149
+coeffs P1+P2: p=2:1.386294361, p=3:2.197224577, p=17:-1.416606672
+coeffs 2P1: p=2:2.079441542, p=3:1.098612289, p=7:1.945910149, p=11:2.397895273, p=17:2.833213344
+
+kernel K(p,q) = Q_E(phi_p, phi_q) over places [2, 3, 7, 17]
+  +3.393621891 +1.080607777 -0.132195749 +0.050691195
+  +1.080607777 +3.393621891 -0.239663370 -0.181285210
+  -0.132195749 -0.239663370 +3.393621891 -0.226183862
+  +0.050691195 -0.181285210 -0.226183862 +3.393621891
+
+Gram B(f_Pi, f_Pj):
+  +14.647123502424 +7.537367410827
+  +7.537367410827 +18.841027358578
+NT Gram (Phase 11):
+  +8.152875600010 -3.701990075320
+  -3.701990075320 +14.877772111120
+diff:
+  +6.494247902414 +11.239357486147
+  +11.239357486147 +3.963255247457
+max |diff| = 1.123936e+01  tolerance 1e-06
+VERDICT (c) for this phi: MISMATCH
+
+bilinearity witnesses (lambda_p is quadratic, so f_P is not
+linear in P; a bilinear B composed with quadratic f_P need not
+be bilinear in P):
+  B(f_2P1, f_P2) = +24.521593864116   2*B(f_P1, f_P2) = +15.074734821653   diff +9.446859e+00
+  B(f_2P1, f_2P1) = +94.419603253008   4*B(f_P1, f_P1) = +58.588494009696   diff +3.583111e+01
+  B(f_P1+P2, f_P2) = +14.218878906102   B(f_P1,f_P2)+B(f_P2,f_P2) = +26.378394769404   diff -1.215952e+01
+
+NT reference: <2P1,P2>_NT = -7.403980150640  <P1+P2,P2>_NT = +11.175782035800
