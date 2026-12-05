@@ -1,0 +1,17 @@
+== 571a1  a=(0, -1, 1, -929, -10595) N=571 Delta=-571
+  a_p brute-force cross-check (p<=23): True
+  bad p=571: ord=1 a_p=1 split=True c_p=1
+  real roots of g: ['35.5343434416']
+  L(E,1) = 1.72936502508744
+  Omega_E = 0.432341256271861
+  prod c_p = 1, |tors| = 1 (tabulated)
+  Q = 4.0
+== 11a1  a=(0, -1, 1, -10, -20) N=11 Delta=-161051
+  a_p brute-force cross-check (p<=23): True
+  bad p=11: ord=5 a_p=1 split=True c_p=5
+  real roots of g: ['4.34630815821']
+  L(E,1) = 0.253841860855911
+  Omega_E = 1.26920930427955
+  prod c_p = 5, |tors| = 5 (tabulated)
+  Q = 1.0
+11a1 multiples of (5,5): [(1, ('5', '5')), (2, ('16', '-61')), (3, ('16', '60')), (4, ('5', '-6')), (5, None), (6, ('5', '5'))]
