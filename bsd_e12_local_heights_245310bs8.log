@@ -1,0 +1,62 @@
+E12 Silverman local heights on 245310bs8 -- NUMERICAL only
+BSD is OPEN; this removes the height-truncation excuse only.
+
+P1 on E (minimal model): True, x = -962705/36
+P2 on E (minimal model): True, x = -47133749/1764
+P1+P2 on E (minimal model): True, x = 69355165/1296
+Delta_min = 744424937118785084494410
+bad primes (ord_p Delta): {2: 1, 3: 32, 5: 1, 13: 1, 17: 4, 37: 1} (semistable)
+
+real roots g1,g2,g3 = ['-26747.25', '-26713.7065247', '53459.7065247']
+grid max |log G| on E(R): C = 11.56971606
+Tate series terms N = 50; tail bound per lambda_inf <= C*4^-51/6 = 3.8e-31
+
+P1:
+  lambda_2 = 0.693147180559945  (v_p(x)=-2, formal/good term 1*log(2); n=1, i=0 (I_1, component group trivial), correction -0.0)
+  lambda_3 = 1.09861228866811  (v_p(x)=-2, formal/good term 1*log(3); n=32, i=0 (formal group (v_p(x) < 0)), correction -0.0)
+  lambda_5 = 0.0  (v_p(x)=1, formal/good term 0*log(5); n=1, i=0 (I_1, component group trivial), correction -0.0)
+  lambda_13 = 0.0  (v_p(x)=0, formal/good term 0*log(13); n=1, i=0 (I_1, component group trivial), correction -0.0)
+  lambda_17 = -1.41660667202811  (v_p(x)=0, formal/good term 0*log(17); n=4, i=2 (singular mod 17, v_p(x-x0)=v_p(y-y0)=1, slope 12 not a tangent slope [0, 16]: middle component), correction -1.4166067)
+  lambda_37 = 0.0  (v_p(x)=0, formal/good term 0*log(37); n=1, i=0 (I_1, component group trivial), correction -0.0)
+  sum finite lambda_p = 0.375152797199947
+  lambda_inf = 3.70128500280489 (orbit max |log G| 11.366)
+  hhat_BSD = 2*(lambda_inf + sum lambda_p) = 8.15287560000968
+  E10 doubling height (7 doublings) = 8.152873350614, diff = 2.2494e-6
+  tabulated hhat (cross-check) = 8.15287560000968, diff = -2.3425e-29
+
+P2:
+  lambda_2 = 0.693147180559945  (v_p(x)=-2, formal/good term 1*log(2); n=1, i=0 (I_1, component group trivial), correction -0.0)
+  lambda_3 = 1.09861228866811  (v_p(x)=-2, formal/good term 1*log(3); n=32, i=0 (formal group (v_p(x) < 0)), correction -0.0)
+  lambda_5 = 0.0  (v_p(x)=0, formal/good term 0*log(5); n=1, i=0 (I_1, component group trivial), correction -0.0)
+  lambda_7 = 1.94591014905531  (v_p(x)=-2, formal/good term 1*log(7))
+  lambda_13 = 0.0  (v_p(x)=1, formal/good term 0*log(13); n=1, i=0 (I_1, component group trivial), correction -0.0)
+  lambda_17 = 0.0  (v_p(x)=0, formal/good term 0*log(17); n=4, i=0 (reduces to a nonsingular point), correction -0.0)
+  lambda_37 = 0.0  (v_p(x)=0, formal/good term 0*log(37); n=1, i=0 (I_1, component group trivial), correction -0.0)
+  sum finite lambda_p = 3.73766961828337
+  lambda_inf = 3.70121643727683 (orbit max |log G| 11.384)
+  hhat_BSD = 2*(lambda_inf + sum lambda_p) = 14.8777721111204
+  E10 doubling height (7 doublings) = 14.877771802007, diff = 3.0911e-7
+  tabulated hhat (cross-check) = 14.8777721111204, diff = 1.0747e-28
+
+P1+P2:
+  lambda_2 = 1.38629436111989  (v_p(x)=-4, formal/good term 2*log(2); n=1, i=0 (I_1, component group trivial), correction -0.0)
+  lambda_3 = 2.19722457733622  (v_p(x)=-4, formal/good term 2*log(3); n=32, i=0 (formal group (v_p(x) < 0)), correction -0.0)
+  lambda_5 = 0.0  (v_p(x)=1, formal/good term 0*log(5); n=1, i=0 (I_1, component group trivial), correction -0.0)
+  lambda_13 = 0.0  (v_p(x)=0, formal/good term 0*log(13); n=1, i=0 (I_1, component group trivial), correction -0.0)
+  lambda_17 = -1.41660667202811  (v_p(x)=0, formal/good term 0*log(17); n=4, i=2 (singular mod 17, v_p(x-x0)=v_p(y-y0)=1, slope 12 not a tangent slope [0, 16]: middle component), correction -1.4166067)
+  lambda_37 = 0.0  (v_p(x)=0, formal/good term 0*log(37); n=1, i=0 (I_1, component group trivial), correction -0.0)
+  sum finite lambda_p = 2.166912266428
+  lambda_inf = 5.64642151381684 (orbit max |log G| 1.6196)
+  hhat_BSD = 2*(lambda_inf + sum lambda_p) = 15.6266675604897
+  E10 doubling height (7 doublings) = 15.626666650269, diff = 9.1022e-7
+
+Gram matrix: [[8.15287560000968, -3.70199007532019], [-3.70199007532019, 14.8777721111204]]
+Reg (local heights) = 107.591894709489 +- 2.6e-29 (height tail only)
+Reg E10 (doubling)  = 107.591864825274, diff = 2.9884e-5
+Reg tabulated       = 107.591894709489, diff = 1.3726e-28
+Q (local heights) = 4.00000000030336
+Q E10             = 4.00000111132472, diff = -1.111e-6
+Q uses E10 L''(E,1)/2 and Omega_E at printed precision; the
+height-side error scale is now the Tate tail above, replacing
+E10's 5.47e-04 height-truncation uncertainty. Q = 4 remains
+consistency with tabulated saturation and Sha, not proof.
