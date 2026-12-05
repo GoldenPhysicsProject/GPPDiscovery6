@@ -1,0 +1,70 @@
+Window-class Gram positivity: pole + arch_neg quadratic form
+NUMERICAL EVIDENCE ONLY: not a proof; no banked claims.
+mpmath 1.2.1, dps = 30; GL nodes per radius 220
+t0 = 6.28983598883690278; log 2 = 0.693147180559945309
+arch_neg grid: 1920 composite-GL nodes on [0, t0]
+validation a=0.68: pole pair = 0.609367830995585299 (family log 0.609367830995585299)
+validation a=0.68: arch_neg grid = -0.595976017719458277; mp.quad = -0.595976017719458277 (family log -0.595976017719458277)
+validation a=0.68: float64 arch_neg = -0.595976017719458295; float-vs-mpmath diff = 0
+
+[centred radii 0.30..0.68 step 0.02] basis size 20
+  lambda_min = -0.0246774042067390981
+  lambda_max = 0.122335004529221247
+  min diagonal M_ii = -0.00219995708605472823
+  negative eigenvalues: 11 (most negative -0.0246774042067390981)
+  cheapest 2x2: lambda_min = -0.00439213269788785166 on (a=0.3,x0=0.0) x (a=0.32,x0=0.0)
+    2x2 matrix [[-0.00219995708605, -0.00219807777175], [-0.00219807777175, -0.00218813687539]], min-eigenvector coeffs (-0.70805676011, -0.706155524274)
+  full-set min-eigenvector largest components: a=0.32,x0=0.0: 0.306577, a=0.34,x0=0.0: 0.306503, a=0.3,x0=0.0: 0.303504, a=0.36,x0=0.0: 0.303139
+
+[radius 0.30, centres 0..0.38 step 0.02] basis size 20
+  lambda_min = -0.110996972132780425
+  lambda_max = 0.335692042880500141
+  min diagonal M_ii = -0.00857788667685235873
+  negative eigenvalues: 12 (most negative -0.110996972132780425)
+  cheapest 2x2: lambda_min = -0.0201405753997666026 on (a=0.3,x0=0.02) x (a=0.3,x0=0.38)
+    2x2 matrix [[-0.00857788667685, 0.0260411683405], [0.0260411683405, 0.0385086250405]], min-eigenvector coeffs (-0.913956905614, 0.405811254994)
+  full-set min-eigenvector largest components: a=0.3,x0=0.02: -0.335324, a=0.3,x0=0.04: -0.328909, a=0.3,x0=0.38: 0.323758, a=0.3,x0=0.06: -0.318256
+
+[mixed radii {0.3,0.4,0.5,0.6} x centres {0,0.1,0.2}] basis size 9
+  lambda_min = -0.0141606814291573239
+  lambda_max = 0.081039632385942667
+  min diagonal M_ii = -0.00346014618655626771
+  negative eigenvalues: 6 (most negative -0.0141606814291573239)
+  cheapest 2x2: lambda_min = -0.00591940968365921999 on (a=0.3,x0=0.0) x (a=0.3,x0=0.1)
+    2x2 matrix [[-0.00219995708605, -0.00302441961416], [-0.00302441961416, -0.00346014618656]], min-eigenvector coeffs (0.630889663005, 0.775872562419)
+  full-set min-eigenvector largest components: a=0.3,x0=0.1: 0.565884, a=0.4,x0=0.1: 0.436993, a=0.3,x0=0.0: 0.395953, a=0.4,x0=0.2: -0.374588
+
+[two-point radii scan] all pairs from radii grid, lambda_min of 2x2
+  worst pair: lambda_min = -0.00439213269788785166 on (a=0.3,x0=0.0) x (a=0.32,x0=0.0)
+  diagonal range: min -0.00219995708605472823, max 0.0213211789333890012
+  diagonal M_ii by radius (single-window form value):
+    a=0.3,x0=0.0: -0.00219995708605472823
+    a=0.32,x0=0.0: -0.00218813687538631924
+    a=0.34,x0=0.0: -0.00209987159275120544
+    a=0.36,x0=0.0: -0.00192379920112462077
+    a=0.38,x0=0.0: -0.00164858537411474021
+    a=0.4,x0=0.0: -0.00126299939359579561
+    a=0.42,x0=0.0: -0.000755983384498962185
+    a=0.44,x0=0.0: -0.000116714163785086589
+    a=0.46,x0=0.0: 0.000665342853347558605
+    a=0.48,x0=0.0: 0.00160038807619027057
+    a=0.5,x0=0.0: 0.00269825070486649776
+    a=0.52,x0=0.0: 0.00396836028657651663
+    a=0.54,x0=0.0: 0.00541972674648824593
+    a=0.56,x0=0.0: 0.00706092862664620124
+    a=0.58,x0=0.0: 0.00890010912808425481
+    a=0.6,x0=0.0: 0.0109449794289135094
+    a=0.62,x0=0.0: 0.0132028286465701306
+    a=0.64,x0=0.0: 0.0156805397272049285
+    a=0.66,x0=0.0: 0.018384610480393887
+    a=0.68,x0=0.0: 0.0213211789333890012
+
+[restricted radii] lambda_min on radii >= threshold (all diagonals positive there)
+  radii >= 0.46: lambda_min = -0.00741161595139257657
+  radii >= 0.5: lambda_min = -0.00445878933295066997
+  radii >= 0.54: lambda_min = -0.00233642758867282866
+  radii >= 0.6: lambda_min = -0.000570000801813928598
+  worst 2x2 among radii >= 0.46: lambda_min = -0.00234160391606302474 on (a=0.46,x0=0.0) x (a=0.68,x0=0.0)
+
+runtime seconds = 33.93
+Labels: Gram-form positivity numerics on window spans; evidence only.
