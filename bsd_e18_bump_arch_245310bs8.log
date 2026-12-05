@@ -1,0 +1,40 @@
+E18 archimedean-placement bump assignment -- NUMERICAL only
+BSD is OPEN; this tests pairing identity (c) for one fixed phi,
+not containment (d). No BSD progress is claimed.
+
+PRE-REGISTERED phi: triangular bump W=0.5; lambda_inf bump at t=0 plus finite places; tolerance 1e-06
+
+validation Q_E(single bump at 0): here 3.393621891337  E2 3.399252397845  diff 5.631e-03
+
+coeffs P1: p=1:3.701285003, p=2:0.693147181, p=3:1.098612289, p=17:-1.416606672
+coeffs P2: p=1:3.701216437, p=2:0.693147181, p=3:1.098612289, p=7:1.945910149
+coeffs P1+P2: p=1:5.646421514, p=2:1.386294361, p=3:2.197224577, p=17:-1.416606672
+coeffs 2P1: p=1:5.950678604, p=2:2.079441542, p=3:1.098612289, p=7:1.945910149, p=11:2.397895273, p=17:2.833213344
+
+kernel K(p,q) = Q_E(phi_p, phi_q) over places [1, 2, 3, 7, 17]
+  +3.393621891 -0.165860400 -0.133050314 -0.080002211 +0.432647217
+  -0.165860400 +3.393621891 +1.080607777 -0.132195749 +0.050691195
+  -0.133050314 +1.080607777 +3.393621891 -0.239663370 -0.181285210
+  -0.080002211 -0.132195749 -0.239663370 +3.393621891 -0.226183862
+  +0.432647217 +0.050691195 -0.181285210 -0.226183862 +3.393621891
+
+Gram B(f_Pi, f_Pj):
+  +54.668034446436 +49.249755704527
+  +49.249755704527 +62.244830319707
+NT Gram (Phase 11):
+  +8.152875600010 -3.701990075320
+  -3.701990075320 +14.877772111120
+diff:
+  +46.515158846426 +52.951745779848
+  +52.951745779848 +47.367058208587
+max |diff| = 5.295175e+01  tolerance 1e-06
+VERDICT (c) for this phi: MISMATCH
+
+bilinearity witnesses (lambda_p is quadratic, so f_P is not
+linear in P; a bilinear B composed with quadratic f_P need not
+be bilinear in P):
+  B(f_2P1, f_P2) = +100.530841639826   2*B(f_P1, f_P2) = +98.499511409055   diff +2.031330e+00
+  B(f_2P1, f_2P1) = +226.634743725621   4*B(f_P1, f_P1) = +218.672137785744   diff +7.962606e+00
+  B(f_P1+P2, f_P2) = +78.585929599378   B(f_P1,f_P2)+B(f_P2,f_P2) = +111.494586024235   diff -3.290866e+01
+
+NT reference: <2P1,P2>_NT = -7.403980150640  <P1+P2,P2>_NT = +11.175782035800
