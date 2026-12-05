@@ -1,0 +1,45 @@
+E13 G1 pairing-definition attempt on 245310bs8 -- NUMERICAL only
+BSD is OPEN; this tests whether G1's pairing is defined, not BSD.
+
+hhat(P1) = 8.15287560000968, hhat(P2) = 14.8777721111204
+NT pairing <P1,P2> = -3.70199007532019 (Phase 11: -3.70199007532019)
+
+-- 1. Diagonal place pairing B(P,Q) = sum_v lambda_v(P) lambda_v(Q) --
+per-place products lambda_v(P1) lambda_v(P2):
+  v=2: lambda(P1)=0.69314718056 lambda(P2)=0.69314718056 product=0.480453013918
+  v=3: lambda(P1)=1.09861228867 lambda(P2)=1.09861228867 product=1.20694896081
+  v=5: lambda(P1)=0.0 lambda(P2)=0.0 product=0.0
+  v=7: lambda(P1)=0.0 lambda(P2)=1.94591014906 product=0.0
+  v=13: lambda(P1)=0.0 lambda(P2)=0.0 product=0.0
+  v=17: lambda(P1)=-1.41660667203 lambda(P2)=0.0 product=0.0
+  v=37: lambda(P1)=0.0 lambda(P2)=0.0 product=0.0
+  v=inf: lambda(P1)=3.7012850028 lambda(P2)=3.70121643728 product=13.6992568914
+diagonal Gram: [[17.39368711, 15.3866588662], [15.3866588662, 19.1729713985]]
+NT Gram:       [[8.15287560001, -3.70199007532], [-3.70199007532, 14.8777721111]]
+min per-place product = 0.0 (>= 0), archimedean product = 13.6992568914 (> 0)
+=> every diagonal pairing sum_v w_v lambda_v(P1) lambda_v(P2) with
+   w_v >= 0 gives B(P1,P2) >= 0; NT pairing is < 0. Sign-killed.
+
+-- 2. Placewise polarization (the NT definition, circular) --
+  v=2: lambda(P1+P2)-lambda(P1)-lambda(P2) = 0.0
+  v=3: lambda(P1+P2)-lambda(P1)-lambda(P2) = 0.0
+  v=5: lambda(P1+P2)-lambda(P1)-lambda(P2) = 0.0
+  v=7: lambda(P1+P2)-lambda(P1)-lambda(P2) = -1.94591014906
+  v=13: lambda(P1+P2)-lambda(P1)-lambda(P2) = 0.0
+  v=17: lambda(P1+P2)-lambda(P1)-lambda(P2) = 0.0
+  v=37: lambda(P1+P2)-lambda(P1)-lambda(P2) = 0.0
+  v=inf: lambda(P1+P2)-lambda(P1)-lambda(P2) = -1.75607992626
+sum_v polarization = -3.70199007532019
+NT pairing         = -3.70199007532019
+=> equality is the definition hhat = 2 sum_v lambda_v polarized;
+   it consumes Phi(P1+P2), is not bilinear in Phi(P1), Phi(P2),
+   and no explicit-formula / L-data input enters. Circular.
+
+-- 3. Phi is not a homomorphism --
+Phi(P1+P2) - Phi(P1) - Phi(P2), archimedean component:
+  lambda_inf(P1+P2) - lambda_inf(P1) - lambda_inf(P2) = -1.75607992626 (!= 0)
+Phi(2P1) - 2 Phi(P1), archimedean component:
+  lambda_inf(2P1) = 5.95067860376, 2 lambda_inf(P1) = 7.40257000561, diff = -1.45189140185 (!= 0)
+diagonal pairing bilinearity check: B(2P1,P2) = 28.459623772, 2 B(P1,P2) = 30.7733177323 (NT requires <2P1,P2> = 2<P1,P2>)
+=> local heights are quadratic in P; Phi fails identity-track
+   section 2(b) (homomorphism) before any pairing is chosen.
