@@ -1,0 +1,33 @@
+E11 controlled saturation experiment on 245310bs8 -- NUMERICAL only
+BSD is OPEN; this is a machinery control on the E10 falsifier.
+
+Reused from E10 log: L''(E,1)/2 = 19.0980403859806, Omega_E = 0.0221880565865338, prod c_p = 8, |tors| = 2.
+E10 saturated basis: Gram det = 107.591864825274, Q = 4.00000111132472.
+
+Predictions (stated before computing):
+  {2P1, P2}: Gram det x4 -> Q = 1.0000002778... (task brief said 16; see docstring).
+  {P1+P2, P2}: Gram det unchanged -> Q = 4.00000111132472.
+
+Basis {2P1, P2}:
+  2P1 on E: True, P2 on E: True, sum on E: True
+  h(2P1) = 32.611493968709, h(P2) = 14.877771802007, h(2P1+P2) = 32.681308420574
+  pairing = -7.403978675071
+  Gram det = 430.367465168084 +- 3.01e-02
+  Q = 1.00000026419867 (height-truncation uncertainty ~ 6.98e-05)
+
+Basis {P1+P2, P2}:
+  P1+P2 on E: True, P2 on E: True, sum on E: True
+  h(P1+P2) = 15.626666650269, h(P2) = 14.877771802007, h(P1+P2+P2) = 52.856003582622
+  pairing = 11.175782565173
+  Gram det = 107.591864504729 +- 2.76e-02
+  Q = 4.00000112324181 (height-truncation uncertainty ~ 1.03e-03)
+
+Ratios vs E10 saturated basis:
+  det{2P1,P2} / det{P1,P2} = 4.000000054530 (predict 4)
+  Q{2P1,P2} = 1.00000026419867 (predict 1.0000002778...)
+  det{P1+P2,P2} / det{P1,P2} = 0.999999997021 (predict 1)
+  Q{P1+P2,P2} = 4.00000112324181 (predict 4.00000111132472)
+
+Reading: the pipeline sees a known index-2 sublattice as exactly
+Q/4 and is blind to a unimodular change of basis, as it must be.
+Machinery control only; no BSD progress claimed.
