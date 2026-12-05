@@ -1,0 +1,28 @@
+Model A: one on-line pair + one quartet at same gamma
+delta/gamma   alpha        n* (first n with lambda_min<0)   lambda_min at n=2,3
+    0.01   0.010000   n*=2   lam2=-7.999e-04 lam3=nan
+    0.02   0.019997   n*=2   lam2=-3.198e-03 lam3=nan
+    0.05   0.049958   n*=2   lam2=-1.991e-02 lam3=nan
+    0.10   0.099669   n*=2   lam2=-7.847e-02 lam3=nan
+    0.20   0.197396   n*=2   lam2=-2.896e-01 lam3=nan
+    0.30   0.291457   n*=2   lam2=-5.262e-01 lam3=nan
+    0.50   0.463648   n*=2   lam2=-3.065e-01 lam3=nan
+    0.80   0.674741   n*=3   lam2=1.134e+00 lam3=-5.843e-01
+
+Model B: 389a1 moments + one quartet at gamma=3.0
+mu_0..2 = ['0.8140952195', '0.03916222503', '0.003896735414'] (Phase 24: 0.81409522, 0.039162225, 0.0038967354)
+control (no quartet): lambda_min(H_n) for n=2..8:
+  n=2: 0.00200817
+  n=3: 1.23159e-6
+  n=4: 3.21939e-10
+  n=5: 3.423e-14
+  n=6: 2.40575e-18
+  n=7: 8.81452e-23
+  n=8: 2.23607e-27
+delta=0.01: n*=7  lambda_min at n=2: 0.00313795, at n*: -4.93697e-20
+delta=0.05: n*=6  lambda_min at n=2: 0.00312412, at n*: -2.89014e-17
+delta=0.1: n*=6  lambda_min at n=2: 0.00308121, at n*: -3.58805e-15
+delta=0.2: n*=4  lambda_min at n=2: 0.00291405, at n*: -2.1336e-9
+delta=0.3: n*=3  lambda_min at n=2: 0.00265081, at n*: -4.10059e-7
+delta=0.4: n*=3  lambda_min at n=2: 0.00231283, at n*: -1.46736e-6
+delta=0.49: n*=3  lambda_min at n=2: 0.00196673, at n*: -2.40562e-6
