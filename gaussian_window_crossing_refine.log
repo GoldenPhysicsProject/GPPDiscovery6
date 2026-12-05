@@ -1,0 +1,114 @@
+Gaussian/window crossing refinement — a in [0.60, 0.65], N=600, T=1200
+EVIDENCE ONLY: numeric values, not proof.
+mpmath version: 1.2.1; dps = 30
+zeros source: mpmath.zetazero(n), n = 1..600 (positive ordinates; both signs summed)
+Gauss-Legendre nodes per radius: 220; archimedean truncation T = 1200.0
+machinery imported from gaussian_window_family_scan.py (identical BumpTransform/analyse)
+rho_bar(0) = -5.37218341922566558
+t0 (rho_bar root) = 6.28983598883690278
+gamma_1 = 14.1347251417346938; gamma_600 = 939.024300899218382
+
+[a = 0.6] raw bump
+  zero_sum (both signs) = -0.0131032672844304384
+  pole pair             = 0.536592998655601302
+  arch_neg |t|<t0       = -0.539867879098245645
+  arch_far |t|>t0       = -0.00982838684081581189
+  residual zero-rhs     = -9.70283116084224212e-13
+  pole + arch_neg       = -0.00327488044264434341
+  elapsed seconds       = 832.91
+
+[a = 0.61] raw bump
+  zero_sum (both signs) = -0.0111598089316672552
+  pole pair             = 0.545666417941038544
+  arch_neg |t|<t0       = -0.547125084002902862
+  arch_far |t|>t0       = -0.00970114287051298156
+  residual zero-rhs     = 7.10043676609195875e-13
+  pole + arch_neg       = -0.00145866606186431732
+  elapsed seconds       = 1278.42
+
+[a = 0.62] raw bump
+  zero_sum (both signs) = -0.00910961469864109476
+  pole pair             = 0.554746316445879547
+  arch_neg |t|<t0       = -0.554312521260889682
+  arch_far |t|>t0       = -0.00954340988312896678
+  residual zero-rhs     = -5.01993102996253119e-13
+  pole + arch_neg       = 0.000433795184989865123
+  elapsed seconds       = 1718.68
+
+[resume] first run terminated (SIGTERM) after a = 0.62; remaining grid and bisection recomputed here with identical machinery
+[resume] gamma_1 = 14.1347251417346938; gamma_600 = 939.024300899218382
+
+[a = 0.63] raw bump
+  zero_sum (both signs) = -0.00695572963813271965
+  pole pair             = 0.563832802266286397
+  arch_neg |t|<t0       = -0.561430215591108542
+  arch_far |t|>t0       = -0.00935831631372912623
+  residual zero-rhs     = 4.18551453397242043e-13
+  pole + arch_neg       = 0.00240258667517785513
+  elapsed seconds (resume) = 366.94
+
+[a = 0.64] raw bump
+  zero_sum (both signs) = -0.00470104926682372343
+  pole pair             = 0.572925983590467869
+  arch_neg |t|<t0       = -0.568478229519367124
+  arch_far |t|>t0       = -0.00914880333765622035
+  residual zero-rhs     = -2.6824836247891791e-13
+  pole + arch_neg       = 0.00444775407110074529
+  elapsed seconds (resume) = 561.06
+
+[a = 0.65] raw bump
+  zero_sum (both signs) = -0.00234832882191299531
+  pole pair             = 0.582025968700193634
+  arch_neg |t|<t0       = -0.575456662729042219
+  arch_far |t|>t0       = -0.0089176347932910666
+  residual zero-rhs     = 2.26656938509811369e-13
+  pole + arch_neg       = 0.00656930597115141435
+  elapsed seconds (resume) = 753.56
+
+grid sign change bracket: [0.61, 0.62]
+
+[a = 0.615] raw bump
+  zero_sum (both signs) = -0.0101478598657523328
+  pole pair             = 0.550205550537163054
+  arch_neg |t|<t0       = -0.550727522936282847
+  arch_far |t|>t0       = -0.00962588746666489994
+  residual zero-rhs     = 3.23600322405865979e-14
+  pole + arch_neg       = -0.000521972399119792869
+  elapsed seconds (resume) = 946.12
+bisection bracket: [0.615, 0.62] width 0.005
+
+[a = 0.6175] raw bump
+  zero_sum (both signs) = -0.00963200058859354835
+  pole pair             = 0.552475728482902754
+  arch_neg |t|<t0       = -0.552522201962424454
+  arch_far |t|>t0       = -0.00958552710945297872
+  residual zero-rhs     = 3.81130866314286486e-13
+  pole + arch_neg       = -0.0000464734795217004951
+  elapsed seconds (resume) = 1140.22
+bisection bracket: [0.6175, 0.62] width 0.0025
+
+[a = 0.61875] raw bump
+  zero_sum (both signs) = -0.00937162054003119869
+  pole pair             = 0.553610971106648903
+  arch_neg |t|<t0       = -0.553417906542956559
+  arch_far |t|>t0       = -0.00956468510355069972
+  residual zero-rhs     = -1.72843301097708699e-13
+  pole + arch_neg       = 0.000193064563692344328
+  elapsed seconds (resume) = 1333.53
+bisection bracket: [0.6175, 0.61875] width 0.00125
+
+TABLE: pole + arch_neg vs radius (raw bump), crossing refinement
+a | pole | arch_neg | pole+arch_neg | arch_far | residual
+0.6 | 0.536592998655601302 | -0.539867879098245645 | -0.00327488044264434341 | -0.00982838684081581189 | -9.70283116084224212e-13
+0.61 | 0.545666417941038544 | -0.547125084002902862 | -0.00145866606186431732 | -0.00970114287051298156 | 7.10043676609195875e-13
+0.615 | 0.550205550537163054 | -0.550727522936282847 | -0.000521972399119792869 | -0.00962588746666489994 | 3.23600322405865979e-14
+0.6175 | 0.552475728482902754 | -0.552522201962424454 | -0.0000464734795217004951 | -0.00958552710945297872 | 3.81130866314286486e-13
+0.61875 | 0.553610971106648903 | -0.553417906542956559 | 0.000193064563692344328 | -0.00956468510355069972 | -1.72843301097708699e-13
+0.62 | 0.554746316445879547 | -0.554312521260889682 | 0.000433795184989865123 | -0.00954340988312896678 | -5.01993102996253119e-13
+0.63 | 0.563832802266286397 | -0.561430215591108542 | 0.00240258667517785513 | -0.00935831631372912623 | 4.18551453397242043e-13
+0.64 | 0.572925983590467869 | -0.568478229519367124 | 0.00444775407110074529 | -0.00914880333765622035 | -2.6824836247891791e-13
+0.65 | 0.582025968700193634 | -0.575456662729042219 | 0.00656930597115141435 | -0.0089176347932910666 | 2.26656938509811369e-13
+
+crossing bracket: a* in [0.6175, 0.61875], pole+arch_neg(lo) = -0.0000464734795217004951, pole+arch_neg(hi) = 0.000193064563692344328
+resume runtime seconds = 1333.53
+Labels: window-class crossing refinement; evidence only, not proof.
