@@ -1,0 +1,21 @@
+E2 explicit-formula Gram forms -- NUMERICAL evidence only (GRH(E) track)
+BSD is OPEN; constrained min >= r_an is a GRH(E) statement, not BSD.
+
+== 11a1  N=11 known rank 0
+  L=1.5 dim=3 lambda_min=-0.012156 lambda_max=0.718 constrained_min=-0.0069 (r_an=0)
+  L=2.5 dim=5 lambda_min=-0.030758 lambda_max=1.334 constrained_min=-0.0085 (r_an=0)
+  L=3.5 dim=7 lambda_min=-0.050033 lambda_max=1.914 constrained_min=-0.0081 (r_an=0)
+  L=4.5 dim=9 lambda_min=-0.066300 lambda_max=2.479 constrained_min=-0.0081 (r_an=0)
+
+== 37a1  N=37 known rank 1
+  L=1.5 dim=3 lambda_min=+0.050267 lambda_max=2.290 constrained_min=0.9975 (r_an=1)
+  L=2.5 dim=5 lambda_min=+0.007296 lambda_max=4.380 constrained_min=0.9963 (r_an=1)
+  L=3.5 dim=7 lambda_min=-0.005633 lambda_max=6.282 constrained_min=0.9968 (r_an=1)
+  L=4.5 dim=9 lambda_min=-0.016927 lambda_max=8.237 constrained_min=0.9966 (r_an=1)
+
+== 389a1  N=389 known rank 2
+  L=1.5 dim=3 lambda_min=+1.164994 lambda_max=5.066 constrained_min=2.0165 (r_an=2)
+  L=2.5 dim=5 lambda_min=+0.022970 lambda_max=8.616 constrained_min=2.0024 (r_an=2)
+  L=3.5 dim=7 lambda_min=+0.001076 lambda_max=12.585 constrained_min=2.0005 (r_an=2)
+  L=4.5 dim=9 lambda_min=-0.007535 lambda_max=16.631 constrained_min=2.0038 (r_an=2)
+

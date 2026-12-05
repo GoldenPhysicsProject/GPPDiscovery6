@@ -1,0 +1,36 @@
+E5 joint regulator+Sha quotient on 27720h5 -- NUMERICAL only
+BSD is OPEN; this checks machinery + saturation against tabulated Sha.
+
+P = (-1607/4, 251541/8) on E: True
+discriminant = -157874062500000000000
+a_p (p<=23): {2: 0, 3: 0, 5: -1, 7: 1, 11: -1, 13: -2, 17: -2, 19: 4, 23: 0}
+a_p brute-force cross-check (p<=23): True
+bad-prime a_p: {2: 0, 3: 0, 5: -1, 7: 1, 11: -1} (additive 2,3 -> 0; nonsplit 5,11 -> -1; split 7 -> +1)
+p=5: ord_p(Delta)=16, a_p=-1, c_p computed=2, tabulated=2
+p=7: ord_p(Delta)=1, a_p=1, c_p computed=1, tabulated=1
+p=11: ord_p(Delta)=1, a_p=-1, c_p computed=1, tabulated=1
+prod c_p = 4 (additive c_2, c_3 tabulated from LMFDB local data)
+
+L'(E,1) = 4.95062125430027  (w=-1 E1 series, n<=6000)
+tabulated L'(E,1) = 4.950621254300267 (LMFDB, cross-check only)
+real root e = -1214.0
+Omega_E = 0.162380936714573
+tabulated Omega_E = 0.162380936714573 (LMFDB, cross-check only)
+
+doubling heights h_n = log H(x(2^n P))/4^n:
+  n=0: 7.382124365738
+  n=1: 7.498064622409
+  n=2: 7.583652435530
+  n=3: 7.619975325316
+  n=4: 7.620034923707
+  n=5: 7.621296745019
+  n=6: 7.621889924688
+  n=7: 7.621889172609
+  n=8: 7.621917795541
+Reg_E = hhat(P) ~ h_8 = 7.621917795541 +- 6.97e-05 (Silverman trunc. bound)
+tabulated Reg = 7.621924953854475 (LMFDB, cross-check only)
+
+Q = L'(E,1)*|tors|^2/(Omega_E*Reg*prod c_p) = 4.00000375669959
+height-truncation relative error ~ 9.15e-06 -> Q uncertainty ~ 3.66e-05
+Q = 4 iff BSD identity holds with |Sha| = 4 and P saturated;
+Q = 4*k^2 or 4/k^2 would expose saturation index k.

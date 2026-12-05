@@ -1,0 +1,9 @@
+E2 constrained-minimum statistic on 5077a1 -- NUMERICAL only
+GRH(E) track: constrained min >= r_an conditionally; not BSD.
+
+== 5077a1  a=(0, 0, 1, -7, 6) N=5077 algebraic rank 3 (known),
+   r_an = 3 numerically (no theorem certifies analytic rank 3)
+  L=1.5 dim=3 lambda_min=+1.868468 lambda_max=7.546 constrained_min=3.1990 (numerical r_an=3)
+  L=2.5 dim=5 lambda_min=+1.739777 lambda_max=13.866 constrained_min=3.0121 (numerical r_an=3)
+  L=3.5 dim=7 lambda_min=+0.001496 lambda_max=19.085 constrained_min=3.0102 (numerical r_an=3)
+  L=4.5 dim=9 lambda_min=-0.007752 lambda_max=24.945 constrained_min=3.0126 (numerical r_an=3)

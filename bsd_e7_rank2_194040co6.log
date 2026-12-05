@@ -1,0 +1,47 @@
+E7 rank-2 joint falsifier on 194040co6 -- NUMERICAL only
+BSD is OPEN; this checks machinery + saturation vs tabulated Sha.
+
+Candidate pinned firsthand: LMFDB 194040.cu1 (Cremona 194040co6),
+analytic Sha = 4 (rounded) on the curve page itself.
+
+P1 on E: True, P2 on E: True, P1+P2 on E: True
+torsion (-12334, 0) on E: True
+discriminant = 4260366878423040
+a_p (p<=23): {2: 0, 3: 0, 5: 1, 7: 0, 11: -1, 13: -6, 17: 2, 19: -4, 23: -8}
+a_p brute-force cross-check (p<=23): True
+bad-prime a_p: {2: 0, 3: 0, 5: 1, 7: 0, 11: -1} (additive 2,3,7 -> 0; split 5 -> +1; nonsplit 11 -> -1)
+p=5: ord_p(Delta)=1, a_p=1, c_p computed=1, tabulated=1
+p=11: ord_p(Delta)=1, a_p=-1, c_p computed=1, tabulated=1
+prod c_p = 4 (additive c_2, c_3, c_7 tabulated from LMFDB local data)
+
+L(E,1)   = 9.5340666e-51  (expect 0, analytic rank 2)
+L'(E,1)  = -9.4044274e-51  (expect 0)
+L''(E,1)/2 = 13.9865233347408
+tabulated L^(2)(E,1)/2! = 13.986523334740838047212587495 (LMFDB, cross-check only)
+
+real roots e1,e2,e3 = ['-12334.0', '-12333.9880817', '24667.9880817']
+oval piece int_e1^e2 dx/y = 0.0163319250499809
+identity piece int_e3^inf dx/y = 0.0163319250499809
+Omega_E = sum = 0.0326638500999618
+tabulated Omega_E = 0.032663850099961814433934229010 (LMFDB, cross-check only)
+
+doubling heights h_n = log H(x(2^n P))/4^n:
+  n=0: P1 12.452893660199  P2 13.334348908903  P1+P2 26.059114949251
+  n=1: P1 10.510894483752  P2 10.489883712696  P1+P2 25.342212320690
+  n=2: P1 10.528773513375  P2 10.551647189393  P1+P2 25.342828998439
+  n=3: P1 10.553990477190  P2 10.561279332783  P1+P2 25.345690462347
+  n=4: P1 10.553990718414  P2 10.566468024704  P1+P2 25.351478465345
+  n=5: P1 10.553991707327  P2 10.566581757805  P1+P2 25.351500626399
+  n=6: P1 10.553996017922  P2 10.566886589831  P1+P2 25.351598778561
+  n=7: P1 10.554015566231  P2 10.566898766044  P1+P2 25.351696063467
+Gram matrix: [[10.554015566231, 2.115390865596], [2.115390865596, 10.566898766044]]
+height truncation scale per height ~ 2.25e-04
+Reg_E = det Gram = 107.048335549363 +- 6.19e-03
+tabulated Reg = 107.04894931198870633224499118 (LMFDB, cross-check only)
+tabulated hhat(P1) = 10.554040313254906660475928086, hhat(P2) = 10.566922552179976296880122729
+
+Q = [L''(E,1)/2]*|tors|^2/(Omega_E*Reg*prod c_p) = 4.00002293403714
+height-truncation relative error ~ 5.78e-05 -> Q uncertainty ~ 2.31e-04
+Q = 4 iff BSD identity holds with |Sha| = 4 and the basis saturated;
+Q = 16 or 1 would expose lattice index 2; off 4 by a non-square
+factor would expose an off-diagonal pairing error.

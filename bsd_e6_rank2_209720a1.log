@@ -1,0 +1,46 @@
+E6 rank-2 joint falsifier on 209720a1 -- NUMERICAL only
+BSD is OPEN; this checks machinery + saturation vs tabulated Sha.
+
+Candidate note: no rank-2 |Sha| > 1 curve verified firsthand;
+209720a1 (analytic Sha = 1) is the nearest verifiable fallback.
+
+P1 on E: True, P2 on E: True, P1+P2 on E: True
+discriminant = -19669442187500000000
+a_p (p<=23): {2: 0, 3: -3, 5: 1, 7: 0, 11: -3, 13: -3, 17: 0, 19: -5, 23: -7}
+a_p brute-force cross-check (p<=23): True
+a_107 = -1, brute-force: -1
+bad-prime a_p: {2: 0, 5: 1, 7: 0, 107: -1} (additive 2,7 -> 0; split 5 -> +1; nonsplit 107 -> -1)
+p=5: ord_p(Delta)=14, a_p=1, c_p computed=14, tabulated=14
+p=107: ord_p(Delta)=1, a_p=-1, c_p computed=1, tabulated=1
+prod c_p = 112 (additive c_2, c_7 tabulated from LMFDB local data)
+
+L(E,1)   = -2.6568305e-49  (expect 0, analytic rank 2)
+L'(E,1)  = 9.8144204e-49  (expect 0)
+L''(E,1)/2 = 8.09824066206346
+tabulated L^(2)(E,1)/2! = 8.098240662063456 (LMFDB, cross-check only)
+
+real root e = 767.423966329368
+Omega_E = 0.0908282172875509
+tabulated Omega_E = 0.09082821728755092 (LMFDB, cross-check only)
+
+doubling heights h_n = log H(x(2^n P))/4^n:
+  n=0: P1 6.949856455001  P2 6.675823221635  P1+P2 8.158516244807
+  n=1: P1 2.186957152122  P2 2.396216264294  P1+P2 3.931882017890
+  n=2: P1 1.013485604441  P2 1.418423182667  P1+P2 3.033829886672
+  n=3: P1 0.939024152362  P2 1.117882119330  P1+P2 2.737427526985
+  n=4: P1 0.888791376678  P2 1.097473013008  P1+P2 2.719409868167
+  n=5: P1 0.870300358389  P2 1.085336942864  P1+P2 2.706836135039
+  n=6: P1 0.869171791848  P2 1.081053737001  P1+P2 2.702120987180
+  n=7: P1 0.868385937105  P2 1.080660913987  P1+P2 2.701728067415
+  n=8: P1 0.868091255896  P2 1.080465027833  P1+P2 2.701531645458
+Gram matrix: [[0.868091255896, 0.376487680865], [0.376487680865, 1.080465027833]]
+height truncation scale per height ~ 6.71e-05
+Reg_E = det Gram = 0.796199269120 +- 2.06e-04
+tabulated Reg = 0.7960711148616311 (LMFDB, cross-check only)
+tabulated hhat(P1) = 0.8680501266282241, hhat(P2) = 1.0803851956574698
+
+Q = [L''(E,1)/2]*|tors|^2/(Omega_E*Reg*prod c_p) = 0.999839042481488
+height-truncation relative error ~ 2.59e-04 -> Q uncertainty ~ 2.59e-04
+Q = 1 iff BSD identity holds with |Sha| = 1 and the basis saturated;
+Q = k^2 or 1/k^2 would expose lattice index k; off-1 by a non-square
+factor would expose an off-diagonal pairing error.

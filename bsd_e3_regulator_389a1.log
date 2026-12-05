@@ -1,0 +1,21 @@
+E3 regulator quotient on 389a1 -- NUMERICAL evidence only
+BSD is OPEN; this checks machinery against a known identity.
+
+P1 on curve: True  P2 on curve: True  P1+P2 on curve: True
+hhat(P1) = 0.686641695961341
+hhat(P2) = 0.326974794997833
+<P1,P2>  = -0.268461043572159
+Regulator (Gram det) = 0.152443195858071
+Regulator at 6 doublings = 0.152434432790499 (convergence check)
+
+L(E,1)   = -2.1520821e-41  (expect 0, rank 2)
+L''(E,1) = 1.51863300057685
+L''(E,1)/2 = 0.759316500288427
+
+largest real root e3 = 0.90489296006371
+Omega_E (full real period) = 4.98042510204368
+
+BSD quotient Q = [L''/2] / [Omega * Reg] = 1.00011140337884
+Assumptions: |Sha| = 1 (tabulated), c_389 = 1, |tors| = 1,
+generators saturated (tabulated). Q = 1 iff BSD identity holds
+with those inputs; deviation measures our numerical error only.

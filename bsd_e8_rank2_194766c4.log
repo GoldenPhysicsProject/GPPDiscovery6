@@ -1,0 +1,51 @@
+E8 rank-2 joint falsifier on 194766c4 -- NUMERICAL only
+BSD is OPEN; this checks machinery + saturation vs tabulated Sha.
+
+Candidate pinned firsthand: LMFDB 194766.bg1 (Cremona 194766c4),
+analytic Sha = 4 (rounded) on the curve page itself.
+
+P1 on E: True, P2 on E: True, P1+P2 on E: True
+torsion (-29958, 0) on E: True
+minimal discriminant = 389532, short-model discriminant = 847926376906752
+a_p (p<=23): {2: 1, 3: 1, 5: -2, 7: -4, 11: -1, 13: 1, 17: -6, 19: -8, 23: 0}
+a_p brute-force cross-check (p<=23 and p=227): True
+bad-prime a_p: {2: 1, 3: 1, 11: -1, 13: 1, 227: -1} (split 2,3,13 -> +1; nonsplit 11,227 -> -1)
+p=2: ord_p(Delta)=2, a_p=1, c_p computed=2, tabulated=2
+p=3: ord_p(Delta)=1, a_p=1, c_p computed=1, tabulated=1
+p=11: ord_p(Delta)=1, a_p=-1, c_p computed=1, tabulated=1
+p=13: ord_p(Delta)=1, a_p=1, c_p computed=1, tabulated=1
+p=227: ord_p(Delta)=1, a_p=-1, c_p computed=1, tabulated=1
+prod c_p = 2 (all five computed; semistable, no tabulated Tamagawa input)
+
+L(E,1)   = 2.0165549e-51  (expect 0, analytic rank 2)
+L'(E,1)  = -8.9899524e-51  (expect 0)
+L''(E,1)/2 = 18.3671502473984
+tabulated L^(2)(E,1)/2! = 18.367150247398380628561590604 (LMFDB, cross-check only)
+
+real roots e1,e2,e3 = ['-29958.0', '-29957.9990987', '59915.9990987']
+oval piece int_e1^e2 dx/y = 0.0104793136795325
+identity piece int_e3^inf dx/y = 0.0104793136795325
+Omega_E = 6*(oval+ident) = 0.12575176415439
+Omega_E minimal-model cross-check = 0.12575176415439
+tabulated Omega_E = 0.12575176415438964357443294755 (LMFDB, cross-check only)
+
+doubling heights h_n = log H(x(2^n P))/4^n:
+  n=0: P1 12.193853292392  P2 13.227204358127  P1+P2 12.740250471743
+  n=1: P1 8.309026757810  P2 9.302075773049  P1+P2 12.976229495503
+  n=2: P1 8.401324943350  P2 9.324367298090  P1+P2 13.020124120837
+  n=3: P1 8.401707302261  P2 9.349625989816  P1+P2 13.038511253831
+  n=4: P1 8.403385329268  P2 9.349626096124  P1+P2 13.039661197415
+  n=5: P1 8.404921327330  P2 9.349626528458  P1+P2 13.041240388576
+  n=6: P1 8.404921930001  P2 9.349628366370  P1+P2 13.041240393942
+  n=7: P1 8.404924642863  P2 9.349636895579  P1+P2 13.041240415730
+Gram matrix: [[8.404924642863, -2.356660561356], [-2.356660561356, 9.349636895579]]
+height truncation scale per height ~ 2.17e-04
+Reg_E = det Gram = 73.029144544027 +- 5.39e-03
+tabulated Reg = 73.029393944916814150362428941 (LMFDB, cross-check only)
+tabulated hhat(P1) = 8.4049404510600571258755768585, hhat(P2) = 9.3496591381469759665654150018
+
+Q = [L''(E,1)/2]*|tors|^2/(Omega_E*Reg*prod c_p) = 4.00001366034844
+height-truncation relative error ~ 7.38e-05 -> Q uncertainty ~ 2.95e-04
+Q = 4 iff BSD identity holds with |Sha| = 4 and the basis saturated;
+Q = 16 or 1 would expose lattice index 2; off 4 by a non-square
+factor would expose an off-diagonal pairing error.

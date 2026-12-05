@@ -1,0 +1,19 @@
+E4 Sha-sensitivity quotient on 571a1 -- NUMERICAL evidence only
+BSD is OPEN; this checks machinery against tabulated Sha.
+
+discriminant = -571
+ord_571(Delta) = 1  (conductor exponent 1 => multiplicative I_1)
+a_571 = 1  (split multiplicative)
+c_571 = 1  (Kodaira I_1, split: c=n)
+rational 2-torsion present: False (computed; full |tors|=1 tabulated)
+a_p (p<=23): {2: 0, 3: 2, 5: -2, 7: 2, 11: 5, 13: 3, 17: 0, 19: 0, 23: 4}
+a_p brute-force cross-check (p<=23): True
+
+L(E,1) = 1.72936502508744  (w=+1 series; nonzero => w=+1 consistent)
+real roots of F: ['35.53434344']  [one component (disc < 0)]
+Omega_E = 0.432341256271861
+
+BSD quotient Q = L(E,1)*|tors|^2/(Omega_E*c_571) = 4.0
+Reg_E = 1 (rank 0). Q = 4 iff BSD identity holds with |Sha| = 4;
+Q = 1 would expose a pipeline error. Descent proves Sha[2] = (Z/2)^2;
+full |Sha| = 4 is the analytic/BSD prediction, assumed as target.
