@@ -1,0 +1,69 @@
+Seam-carry widening scan: prime powers enter one seam at a time
+NUMERICAL EVIDENCE ONLY: not a proof; no banked claims.
+Pole-killed windows F=bump_a-c*bump_0.45; zeros: first 300 mpmath.zetazero
+
+[a=0.60] seams n=[2, 3]
+  pole moment = -4.16333634234433703e-17
+  Prime by g(log n) = 0.000654346529448819408
+  Prime by p_a(t) = 0.000654349976381476571
+  Prime by -2 int |Fhat|^2 S_a' = 0.000654349976381476788
+  Arch = 0.0019546301564323681; zero_sum = 0.00130028018005063023
+  wiggle+Prime residual = -3.44693291845585975e-09
+  point-vs-frequency diff = 3.44693265716313618e-09
+
+[a=0.68] seams n=[2, 3]
+  pole moment = 1.38777878078144568e-17
+  Prime by g(log n) = -0.00128307207918731936
+  Prime by p_a(t) = -0.00128307527768158568
+  Prime by -2 int |Fhat|^2 S_a' = -0.00128307527768158568
+  Arch = 0.00193728254328273826; zero_sum = 0.00322035782096398264
+  wiggle+Prime residual = 3.19849392501139751e-09
+  point-vs-frequency diff = 3.19849426631824141e-09
+
+[a=0.72] seams n=[2, 3, 4]
+  pole moment = -1.38777878078144568e-17
+  Prime by g(log n) = -0.00286766218073359822
+  Prime by p_a(t) = -0.00286766269171374573
+  Prime by -2 int |Fhat|^2 S_a' = -0.00286766269171374573
+  Arch = 0.00115887624315027713; zero_sum = 0.0040265389348636332
+  wiggle+Prime residual = 5.10979757638307941e-10
+  point-vs-frequency diff = 5.10980147517409167e-10
+
+[a=0.82] seams n=[2, 3, 4, 5]
+  pole moment = -1.38777878078144568e-17
+  Prime by g(log n) = -0.0079465928248399504
+  Prime by p_a(t) = -0.00794661250097805118
+  Prime by -2 int |Fhat|^2 S_a' = -0.00794661250097805291
+  Arch = -0.00359647607122785774; zero_sum = 0.00435013642974967606
+  wiggle+Prime residual = 1.96761375838294672e-08
+  point-vs-frequency diff = 1.9676138100777063e-08
+
+[a=0.99] seams n=[2, 3, 4, 5, 7]
+  pole moment = -8.32667268468867405e-17
+  Prime by g(log n) = -0.0259476127318222262
+  Prime by p_a(t) = -0.0259476061387024122
+  Prime by -2 int |Fhat|^2 S_a' = -0.0259476061387024053
+  Arch = -0.0225507859279780488; zero_sum = 0.00339682021072365038
+  wiggle+Prime residual = -6.59312052522786907e-09
+  point-vs-frequency diff = 6.59311981399124392e-09
+
+[a=1.05] seams n=[2, 3, 4, 5, 7, 8]
+  pole moment = -2.77555756156289135e-17
+  Prime by g(log n) = -0.0369741610348699734
+  Prime by p_a(t) = -0.0369741517618977777
+  Prime by -2 int |Fhat|^2 S_a' = -0.0369741517618977639
+  Arch = -0.0329184206216933117; zero_sum = 0.00405573114020368105
+  wiggle+Prime residual = -9.27297297975693269e-09
+  point-vs-frequency diff = 9.27297219566192155e-09
+
+[a=1.12] seams n=[2, 3, 4, 5, 7, 8, 9]
+  pole moment = -1.11022302462515654e-16
+  Prime by g(log n) = -0.0531393820546590748
+  Prime by p_a(t) = -0.0531395570974648526
+  Prime by -2 int |Fhat|^2 S_a' = -0.0531395570974648457
+  Arch = -0.0476508681468124709; zero_sum = 0.00548868895065144236
+  wiggle+Prime residual = 1.750428048410968e-07
+  point-vs-frequency diff = 1.75042805777847477e-07
+
+runtime seconds = 101.58
+Reading: residual stays grid-level as seams enter iff the S(t) carry ledger composes.
