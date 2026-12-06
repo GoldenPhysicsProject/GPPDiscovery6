@@ -1,0 +1,21 @@
+Heart time-delay duality test on the window-class prime term
+NUMERICAL EVIDENCE ONLY: not a proof; no banked claims.
+Window: pole-killed F = bump_a - c*bump_b, a=0.68, b=0.45
+pole-killed coefficient c = 1.51887822871543721
+pole moment int F cosh(u/2) = 1.38777878078144568e-17
+g(log 2) = -0.00167897118212749778
+g(log 3) = 0.000285954743623891027
+Prime(F) by point evaluations = -0.00128307207918731958
+Arch(F) time-delay pairing = 0.00193728254328273826
+Prime(F) by frequency weight p(t) = -0.00128307527768158633
+Prime(F) by -2 int |Fhat|^2 S_23'(t) = -0.00128307527768158568
+point-vs-frequency diff = 3.19849426675192228e-09
+frequency-vs-S23 diff = 6.5052130349130266e-19
+zero_sum both signs, first 300 zeros = 0.00322035782096398264
+zero-counting wiggle zero_sum-Arch = 0.00128307527768124438
+wiggle + Prime(F) (should be residual) = 3.19849392479455708e-09
+shadow-harmonic fit coef [1, cos2theta, sin2theta] = [-0.7534684   0.39499943 -0.94149599]
+shadow-harmonic weighted relative residual = 0.853315463705978217
+runtime seconds = 95.69
+Reading: Prime(F) is the S(t) phase-wiggle functional (truncated to p=2,3 by support),
+not shadow-phase boundary data; Heart's time delay carries Arch, zeros are theta/pi+1+S cancellations.
