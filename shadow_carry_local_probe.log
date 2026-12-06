@@ -1,0 +1,89 @@
+Local seam-carry probe: Prime(F) as S'(t) data vs shadow weight w(t)
+NUMERICAL EVIDENCE ONLY: not a proof; no banked claims.
+Windows: pole-killed modulated bumps, support radius 0.68, L2-normalised
+Zeros: first 250 mpmath.zetazero ordinates; zero_sum counts both signs
+gamma_1 = 14.1347251417346946; gamma_250 = 470.773655478101659
+
+[T=8] alpha=[1.       0.017444 0.108314 0.183912]
+  pole moment = -2.77555756156289135e-17; M_F = 0.999999999986425414
+  concentration: mass in [T-3,T+3] = 0.78228535663538934; T_eff = 8.07462296816286162; width = 2.41173579850077635
+  Prime(F) = 0.161144128458042379; Prime_freq = 0.161144233172606038; Prime_S = 0.161144233172606038
+  Arch(F) = 0.200062460178465268; zero_sum = 0.0389182270581974049; residual zero-Arch+Prime = -1.04662225497431649e-07
+  prime_density Prime/M = 0.161144128460229852; arch_density Arch/M = 0.20006246018118104
+  p(T) = -0.295420896809693523; -2pi S23'(T) = -0.295420896809693634; w(T) = 0.24091163845514374
+  prime_density/p(T) = -0.545473019005953685; prime_density/w(T) = 0.668893082515952808; p(T)/w(T) = -1.22626245333804862
+  prime_density/arch_density = 0.805469093573547568; arch_density/w(T) = 0.830439166260667938
+  point-vs-frequency diff = 1.04714563659014104e-07; frequency-vs-S diff = 0
+
+[T=11] alpha=[ 1.       -0.497431 -0.245763  0.323292]
+  pole moment = 2.08166817117216851e-17; M_F = 0.999999999923035676
+  concentration: mass in [T-3,T+3] = 0.794740158473437708; T_eff = 11.3123663802245211; width = 2.71470713410470488
+  Prime(F) = 0.0235385912263997438; Prime_freq = 0.0235384555226983427; Prime_S = 0.0235384555226983774
+  Arch(F) = 0.561149899669472263; zero_sum = 0.537611444447309683; residual zero-Arch+Prime = 1.36004237163978026e-07
+  prime_density Prime/M = 0.0235385912282113745; arch_density Arch/M = 0.561149899712660827
+  p(T) = 1.34712247317738743; -2pi S23'(T) = 1.34712247317738743; w(T) = 0.559673353551737085
+  prime_density/p(T) = 0.0174732377321952966; prime_density/w(T) = 0.042057730779629536; p(T)/w(T) = 2.40697982962459767
+  prime_density/arch_density = 0.0419470648400087215; arch_density/w(T) = 1.0026382284444193
+  point-vs-frequency diff = 1.35703701401035381e-07; frequency-vs-S diff = 3.46944695195361419e-17
+
+[T=14.1347251417346946] alpha=[1.       0.072541 0.282164 0.177637]
+  pole moment = 5.5511151231257827e-17; M_F = 0.999999999993390842
+  concentration: mass in [T-3,T+3] = 0.7473312581072028; T_eff = 14.120740404540653; width = 2.5975868849990329
+  Prime(F) = -0.167333011222623257; Prime_freq = -0.167333122872101281; Prime_S = -0.167333122872101281
+  Arch(F) = 0.791643896677779235; zero_sum = 0.958977019575271261; residual zero-Arch+Prime = 1.11674868769062741e-07
+  prime_density Prime/M = -0.167333011223729178; arch_density Arch/M = 0.791643896683011383
+  p(T) = -2.16118613646551161; -2pi S23'(T) = -2.16118613646551161; w(T) = 0.810548744324047554
+  prime_density/p(T) = 0.0774264689192353112; prime_density/w(T) = -0.206444106410004463; p(T)/w(T) = -2.66632469866796251
+  prime_density/arch_density = -0.211374093736912072; arch_density/w(T) = 0.976676482724303296
+  point-vs-frequency diff = 1.11649478024000715e-07; frequency-vs-S diff = 0
+
+[T=17] alpha=[ 1.       -0.165099  0.07024   0.294017]
+  pole moment = -3.46944695195361419e-17; M_F = 0.999999999948435137
+  concentration: mass in [T-3,T+3] = 0.755029804248269265; T_eff = 17.0104111511240497; width = 2.58146246228958143
+  Prime(F) = 0.139729207449427795; Prime_freq = 0.139729544911704168; Prime_S = 0.139729544911704168
+  Arch(F) = 0.983947975501196725; zero_sum = 0.844218430793143182; residual zero-Arch+Prime = -3.37258625748848573e-07
+  prime_density Prime/M = 0.13972920745663292; arch_density Arch/M = 0.983947975551933918
+  p(T) = 1.94449825361406203; -2pi S23'(T) = 1.94449825361406203; w(T) = 0.995192014866431718
+  prime_density/p(T) = 0.0718587466956737836; prime_density/w(T) = 0.140404269095131845; p(T)/w(T) = 1.95389253989848388
+  prime_density/arch_density = 0.142008735145019716; arch_density/w(T) = 0.988701638330561905
+  point-vs-frequency diff = 3.37462276372990644e-07; frequency-vs-S diff = 0
+
+[T=20] alpha=[ 1.        0.119109  0.259039 -0.280309]
+  pole moment = -3.46944695195361419e-18; M_F = 0.999999999987201127
+  concentration: mass in [T-3,T+3] = 0.778212046784803047; T_eff = 19.9755381777948564; width = 2.68432615071833158
+  Prime(F) = 0.0670623811921404883; Prime_freq = 0.0670622943506376384; Prime_S = 0.0670622943506376107
+  Arch(F) = 1.14685339096011774; zero_sum = 1.07979109665960515; residual zero-Arch+Prime = 8.68916279067599717e-08
+  prime_density Prime/M = 0.0670623811929988156; arch_density Arch/M = 1.14685339097479622
+  p(T) = -1.00288828210888648; -2pi S23'(T) = -1.00288828210888648; w(T) = 1.15775099484483346
+  prime_density/p(T) = -0.0668692439520573167; prime_density/w(T) = 0.0579247018500612804; p(T)/w(T) = -0.866238324626356859
+  prime_density/arch_density = 0.0584751126174876609; arch_density/w(T) = 0.990587264516669452
+  point-vs-frequency diff = 8.6841502849877017e-08; frequency-vs-S diff = 2.77555756156289135e-17
+
+[T=25] alpha=[ 1.        0.155625 -0.017711 -0.263288]
+  pole moment = -2.08166817117216851e-17; M_F = 0.99999999992808819
+  concentration: mass in [T-3,T+3] = 0.793239522184859602; T_eff = 25.0026965133376997; width = 2.7887715812658449
+  Prime(F) = 0.0116656351021689891; Prime_freq = 0.0116659786407422653; Prime_S = 0.011665978640742234
+  Arch(F) = 1.37440719974703773; zero_sum = 1.36274122138215059; residual zero-Arch+Prime = -3.43262718152659296e-07
+  prime_density Prime/M = 0.0116656351030078858; arch_density Arch/M = 1.37440719984587378
+  p(T) = -0.826655593639109676; -2pi S23'(T) = -0.826655593639109565; w(T) = 1.3809320731097483
+  prime_density/p(T) = -0.0141118443917536886; prime_density/w(T) = 0.00844765309617134981; p(T)/w(T) = -0.59862147439124036
+  prime_density/arch_density = 0.0084877575614534552; arch_density/w(T) = 0.995275022290429523
+  point-vs-frequency diff = 3.43538573276125359e-07; frequency-vs-S diff = 3.12250225675825277e-17
+
+[T=30] alpha=[ 1.        0.128042 -0.152776  0.12081 ]
+  pole moment = 0; M_F = 0.999999999993279931
+  concentration: mass in [T-3,T+3] = 0.778265848718402875; T_eff = 29.9992113145136976; width = 2.58087105575105769
+  Prime(F) = -0.0814136180080290428; Prime_freq = -0.081414365762569052; Prime_S = -0.0814143657625691075
+  Arch(F) = 1.55942586381812576; zero_sum = 1.64084022960666953; residual zero-Arch+Prime = 7.4778051473156637e-07
+  prime_density Prime/M = -0.0814136180085761468; arch_density Arch/M = 1.55942586382860515
+  p(T) = -0.322222532193911615; -2pi S23'(T) = -0.322222532193911615; w(T) = 1.5632740099491762
+  prime_density/p(T) = 0.25266270938365637; prime_density/w(T) = -0.0520789173813636166; p(T)/w(T) = -0.206120315532135945
+  prime_density/arch_density = -0.052207430886579316; arch_density/w(T) = 0.997538405873775069
+  point-vs-frequency diff = 7.47754540009193391e-07; frequency-vs-S diff = 5.5511151231257827e-17
+
+prime_density/w(T) across scan: min = -0.206444106410004463; max = 0.668893082515952808
+prime_density/arch_density across scan: min = -0.211374093736912072; max = 0.805469093573547568
+Shadow-only local weight would keep these ratios one-signed/fixed; sign changes falsify it.
+runtime seconds = 80.69
+Reading: finite width attenuates point values, so Prime/M is the kernel average of p(t)=-2pi S_23'(t);
+that average is not a fixed/sign-definite multiple of the shadow density Arch/M or w(T).
