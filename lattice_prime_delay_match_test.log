@@ -1,0 +1,15 @@
+Heart lattice prime-delay matching test
+NUMERICAL EVIDENCE ONLY: not a proof; no banked claims.
+a=0.68 seams=[2, 3]
+g(log n): 2:-0.00167897135374580697 3:0.000285953776015406805
+Prime(F)=-0.00128307347489491899 Q_lattice(F)=0.000954339371875437899 ratio Prime/Q=-1.34446247604084812
+transported Q=-0.00128307347489491899 diff Prime-transported=0
+Arch=0.00193728247429509888 zero_sum=0.00322035782095872773 Arch-zero_sum=-0.00128307534666362885
+a=1.12 seams=[2, 3, 4, 5, 7, 8, 9]
+g(log n): 2:-0.0936188551730646329 3:0.0177021775930099948 4:0.0148717806434989896 5:0.00404963045180053993 7:2.50226801748046072e-05 8:1.88600121562940946e-08 9:5.98102023513461862e-26
+Prime(F)=-0.0531395315032564264 Q_lattice(F)=0.0441512924575582083 ratio Prime/Q=-1.20357816374998405
+transported Q=-0.0531395315032564403 diff Prime-transported=1.38777878078144568e-17
+Arch=-0.0476508683450006174 zero_sum=0.00548868895064077295 Arch-zero_sum=-0.0531395572956413903
+per-seam ratios Prime/Q: n=2 -> -sqrt(2), n=3 -> -sqrt(3); no single constant matches both seams.
+runtime seconds = 56.91
+Reading: direct tau-transform matching fails; lattice prime delay matches e_corr prime term only after half-density seam transport e^{v/2}.
