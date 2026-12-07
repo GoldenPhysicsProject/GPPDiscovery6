@@ -1,0 +1,46 @@
+Connected-transport pole-correction test (Theorem 8 shape probe)
+NUMERICAL EVIDENCE ONLY: not a proof; no banked claims.
+numpy 1.26.4
+grid: u in [-2.4, 2.4], 9601 points, du = 0.0005
+a=0.68 seams=[2, 3]
+  L(F)=-2.775558e-17  Prime(F)=-0.00128307374828827295
+  gauge sanity max|b(log n)-sqrt(n)g(log n)|=2.694546e-09
+  Prime(F)+Q_cross(gauge pair)=-1.672396e-09
+  pole exit: L(F+)=0.00159539924659247642  L(F-)=0.00159539924659247989
+  norm ratios: ||F+||/||F||=1.02311877956082053  ||F-||/||F||=1.02311877956082053
+  corrector w0=0.45: c+=0.0079532166238551541 c-=0.00795321662385517145 L(F+c)=-3.469e-18 L(F-c)=0.000e+00
+    residual R=Prime+Q_cross(corrected)=0.000100609672297879895  R/|Prime|=0.0784130081627042591
+  corrector w0=0.3: c+=0.0119563575631352354 c-=0.0119563575631352614 L(F+c)=3.469e-18 L(F-c)=0.000e+00
+    residual R=Prime+Q_cross(corrected)=5.15362289889133643e-05  R/|Prime|=0.0401662250963103068
+a=1.12 seams=[2, 3, 4, 5, 7, 8, 9]
+  L(F)=-4.163336e-17  Prime(F)=-0.0531395305078807764
+  gauge sanity max|b(log n)-sqrt(n)g(log n)|=9.568050e-09
+  Prime(F)+Q_cross(gauge pair)=-7.721687e-09
+  pole exit: L(F+)=0.0110476116817539438  L(F-)=0.0110476116817539161
+  norm ratios: ||F+||/||F||=1.02833051750418702  ||F-||/||F||=1.02833051750418702
+  corrector w0=0.45: c+=0.0550733924871067565 c-=0.0550733924871066177 L(F+c)=-2.776e-17 L(F-c)=0.000e+00
+    residual R=Prime+Q_cross(corrected)=0.00420910009013837627  R/|Prime|=0.079208454608272319
+  corrector w0=0.3: c+=0.0827938183923816184 c-=0.0827938183923814103 L(F+c)=-2.776e-17 L(F-c)=-2.776e-17
+    residual R=Prime+Q_cross(corrected)=0.0042545679747580667  R/|Prime|=0.080064086643127183
+a=1.6 seams=[2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23]
+  L(F)=1.110223e-16  Prime(F)=-0.249420546927922621
+  gauge sanity max|b(log n)-sqrt(n)g(log n)|=1.718442e-08
+  Prime(F)+Q_cross(gauge pair)=-1.447382e-08
+  pole exit: L(F+)=0.0376217082440903905  L(F-)=0.0376217082440902795
+  norm ratios: ||F+||/||F||=1.03348489507131092  ||F-||/||F||=1.03348489507131092
+  corrector w0=0.45: c+=0.187547785335740708 c-=0.187547785335740153 L(F+c)=-8.327e-17 L(F-c)=5.551e-17
+    residual R=Prime+Q_cross(corrected)=0.0359243613815169727  R/|Prime|=0.144031283003714899
+  corrector w0=0.3: c+=0.281947353844524906 c-=0.281947353844524073 L(F+c)=-5.551e-17 L(F-c)=0.000e+00
+    residual R=Prime+Q_cross(corrected)=0.0366731038880913351  R/|Prime|=0.147033210935461151
+a=2.2 seams=[2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 29, 31, 32, 37, 41, 43, 47, 49, 53, 59, 61, 64, 67, 71, 73, 79, 81]
+  L(F)=-2.428613e-17  Prime(F)=-0.786765398424974283
+  gauge sanity max|b(log n)-sqrt(n)g(log n)|=2.714202e-08
+  Prime(F)+Q_cross(gauge pair)=-1.599438e-08
+  pole exit: L(F+)=0.113013150727954884  L(F-)=0.113013150727954814
+  norm ratios: ||F+||/||F||=1.03919744492365895  ||F-||/||F||=1.03919744492365895
+  corrector w0=0.45: c+=0.563381279641164467 c-=0.563381279641164134 L(F+c)=-6.939e-17 L(F-c)=3.469e-18
+    residual R=Prime+Q_cross(corrected)=0.215901333548276453  R/|Prime|=0.274416406695680015
+  corrector w0=0.3: c+=0.846951408762372515 c-=0.846951408762372071 L(F+c)=-4.163e-17 L(F-c)=3.469e-18
+    residual R=Prime+Q_cross(corrected)=0.219565108907167961  R/|Prime|=0.279073163800435786
+runtime seconds = 0.09
+Reading guide: gauge pair is exact algebra; the measured content is the pole exit, the norm-ratio growth in a, and whether the rank-one pole correction leaves R at grid level or spoils seam matching.
