@@ -1,0 +1,10 @@
+kernel K(m,n)=gcd(m,n)^4/(m^2 n^2), C=1; norm = sqrt(lambda_max)
+     M     unweighted   half-density
+   100   1.3438882722   1.0331584366
+   200   1.3626099650   1.0331584424
+   400   1.3788239560   1.0331584427
+   800   1.3928130270   1.0331584428
+  1600   1.4049363755   1.0331584428
+  6400   1.4250307750   1.0331584428
+ten-agent figure on record: half-density norm 0.69 at M=800
+reconstruction does NOT reproduce 0.69; half-density norm > 1 at every M
