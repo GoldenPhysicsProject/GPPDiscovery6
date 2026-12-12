@@ -1,0 +1,18 @@
+Finite-place phase transport test (Flint seam lane, e_corr mobilization)
+NUMERICAL EVIDENCE ONLY: not a proof; nothing banked.
+numpy 1.26.4; window g = bump(u, 2.2), even, support [-2.2, 2.2]
+S=[2, 3]: pairing=-0.487669080094052 seam_sum=-0.487669037611412 residual=-4.248e-08 D_range=[-2.484907, 1.010882]
+S=[2, 3, 5, 7]: pairing=-0.568173983228091 seam_sum=-0.568173978792726 residual=-4.435e-09 D_range=[-3.938262, 1.855978]
+S=primes<=50: pairing=-0.568173948744892 seam_sum=-0.568173978792726 residual=3.005e-08 D_range=[-7.013931, 2.817046]
+F_theta control (golden-angle twists, local moduli unchanged): pairing_zeta=-0.568173948744892 pairing_twisted=0.105698958968054 difference=0.673872907712946
+phase-tail bound sum_{50<p<=100} 2 asin(1/p) = 0.282352
+phase-tail bound sum_{50<p<=1000} 2 asin(1/p) = 1.072881
+phase-tail bound sum_{50<p<=10000} 2 asin(1/p) = 1.642841
+phase-tail bound sum_{50<p<=100000} 2 asin(1/p) = 2.087265
+Reading: finite-S delay pairing = truncated seam sum (identity check);
+delay signed pointwise; F_theta twist moves pairing at fixed local moduli
+(phase-seeing, passes blindness gate at finite S); tail bound diverges,
+so operator-norm convergence is not claimed. Open: local intertwiner
+derivation of the factor, strong limit + pole compensator (#792),
+intertwining relation, spectral positivity (Turbo+Codex lane).
+runtime_seconds=7.597
