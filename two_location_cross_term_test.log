@@ -1,0 +1,130 @@
+Codex two-location cross-term check
+NUMERICAL EVIDENCE ONLY (with the analytic decompositions stated)
+primes S = [2, 3, 5, 7, 11, 13, 17, 19]
+sigma (bump/weight) = 1.5, sigma_pkt = 1.2
+tau grid: [-15.0, 15.0] step 0.005, 6001 points, trapezoid
+base twists theta = {2: 0.31, 3: -0.23, 5: 0.47, 7: 0.19, 11: -0.41, 13: 0.13, 17: 0.29, 19: -0.37}
+
+(a) Delay pairing is linear/diagonal (single-location seam sum)
+  P_numeric  = int g D_S dtau        = -2.54991930444
+  P_seam     = -2 sum_(p,k) (log p) p^-k ghat(k log p) = -2.54991930444
+  residual |P_numeric - P_seam|      = 1.332e-15
+  P(S1=[2, 3, 5, 7]) = -2.54625282972
+  P(S2=[11, 13, 17, 19]) = -0.00366647472372
+  additivity residual |P(S) - P(S1) - P(S2)| = 4.012e-16
+    per-prime P contribution p= 2: -1.6730387055
+    per-prime P contribution p= 3: -0.712359705556
+    per-prime P contribution p= 5: -0.131329368289
+    per-prime P contribution p= 7: -0.0295250503719
+    per-prime P contribution p=11: -0.00254304645635
+    per-prime P contribution p=13: -0.000905706135799
+    per-prime P contribution p=17: -0.000150020878739
+    per-prime P contribution p=19: -6.7701252833e-05
+  sum of per-prime contributions     = -2.54991930444
+  residual |sum_p P_p - P(S)|        = 4.441e-16
+  -> pairing is a sum over single locations (p,k); no (p,k)-(q,l) term.
+
+(b) Two-location quadratic form Q(a,b) = int w D_S cos(tau a) cos(tau b) dtau
+    Q(a,b) = (1/2)[H(a-b) + H(a+b)], H = single-location seam sum.
+  a=0.69314718056 b=1.09861228867: Q_numeric=-4.45568685584 Q_seam=-4.45568685584 residual=0.000e+00 [H(a-b)=-3.03676436466, H(a+b)=-5.87460934701]
+  a=0.69314718056 b=1.60943791243: Q_numeric=-5.01520613809 Q_seam=-5.01520613809 residual=8.882e-16 [H(a-b)=-4.44429657785, H(a+b)=-5.58611569833]
+  a=1.09861228867 b=1.60943791243: Q_numeric=-4.01391395943 Q_seam=-4.01391395943 residual=8.882e-16 [H(a-b)=-3.2919519332, H(a+b)=-4.73587598567]
+  a=0.7 b=1.3: Q_numeric=-4.69641801605 Q_seam=-4.69641801605 residual=8.882e-16 [H(a-b)=-3.53250157853, H(a+b)=-5.86033445357]
+  a=1.3 b=0.7: Q_numeric=-4.69641801605 Q_seam=-4.69641801605 residual=8.882e-16 [H(a-b)=-3.53250157853, H(a+b)=-5.86033445357]
+  a=0.69314718056 b=0.69314718056: Q_numeric=-4.02704083649 Q_seam=-4.02704083649 residual=1.776e-15 [H(a-b)=-2.54991930444, H(a+b)=-5.50416236853]
+  Dependence on separation at fixed a+b = 2.0 (test functions see a-b):
+    a-b=0 a=1 b=1 Q=-4.20512687901
+    a-b=0.5 a=1.25 b=0.75 Q=-4.56221138839
+    a-b=1 a=1.5 b=0.5 Q=-5.26682412829
+    a-b=1.5 a=1.75 b=0.25 Q=-5.7609676913
+  Dependence on a+b at fixed a-b = log(3/2):
+    a+b=0.5 a=0.452732554054 b=0.0472674459459 Q=-3.15042634394
+    a+b=1 a=0.702732554054 b=0.297267445946 Q=-3.85503908384
+    a+b=1.79175946923 a=1.09861228867 b=0.69314718056 Q=-4.45568685584
+    a+b=2.5 a=1.45273255405 b=1.04726744595 Q=-4.13801660229
+  Per-prime contributions to Q(log2, log3) = -4.45568685584:
+    p= 2: -1.50443094316
+    p= 3: -1.05912729776
+    p= 5: -0.719948096878
+    p= 7: -0.546591165979
+    p=11: -0.275842201667
+    p=13: -0.19129416528
+    p=17: -0.0928968955717
+    p=19: -0.0655560895438
+  sum of per-prime Q contributions   = -4.45568685584
+  residual |sum_p Q_p - Q|           = 8.882e-16
+  -> Q sees a-b only via cos(tau a)cos(tau b); its coefficient is the
+     single-location seam sum H at a+-b. No p!=q / log n - log m cross
+     coefficient inside D_S itself.
+
+  Packet form through multiplication by U_S:
+    max_tau | |U_S(tau)| - 1 | = 1.110e-15
+    a=log2=0.69314718056, b=log3=1.09861228867
+    Gram(phi_a,phi_b)      = [[1, 0.888367822876], [0.888367822876, 1]] (imag parts 2.297e-17)
+    overlap exact exp(-sigma_pkt^2 (a-b)^2/2) = 0.888367822876
+    Gram(U phi_a,U phi_b)  off-diagonal = 0.888367822876 + 1.73852620234e-17i
+    |<U phi_a,U phi_b> - <phi_a,phi_b>| = 5.589e-18
+    det Gram               = 0.210802611279
+    det Gram through U_S   = 0.210802611279
+    |det difference|       = 6.661e-16
+    M(a,b)=<phi_a,U_S phi_b>           = -0.403303781338 + -1.89118289004e-16i
+    M(a+0.7,b+0.7) (same b-a)          = -0.403303781338 + -2.84541346787e-16i
+    shift-invariance residual |M(a+0.7,b+0.7)-M(a,b)| = 9.542e-17
+    M(0,0) diagonal = -0.116242455389 + -6.46632796414e-17i
+    M(0.69314718056,0.69314718056) diagonal = -0.116242455389 + -9.42265834314e-18i
+    M(1.09861228867,1.09861228867) diagonal = -0.116242455389 + -1.20662594168e-16i
+    M(1.7,1.7) diagonal = -0.116242455389 + -1.06045360662e-16i
+    M(0,0) separation-only value = -0.116242455389 + -6.46632796414e-17i
+    M(0,0.405465108108) separation-only value = -0.403303781338 + -1.86800114038e-16i
+    M(0,0.916290731874) separation-only value = -0.627848068823 + -1.59093440519e-17i
+    M(0,1) separation-only value = -0.634688757501 + -3.04724222555e-17i
+  -> multiplication by U_S is unitary on packets (Gram/det unchanged)
+     and its packet kernel is difference-only, M(a,b)=M(0,b-a): no
+     absolute-location or independent two-location coupling.
+
+(c) Independent per-prime twist test
+  P(theta)_numeric = -2.41351555592, P(theta)_seam = -2.41351555592, residual = 8.882e-16
+  Q(log2,log3;theta)_numeric = -4.08694684147, Q_seam = -4.08694684147, residual = 0.000e+00
+  Central finite differences, h = 0.01, at base theta:
+    dP/dtheta_2: FD=0.649637868522 analytic=0.649659076121 residual=2.121e-05
+    dQ/dtheta_2: FD=1.22445681342 analytic=1.22457959307 residual=1.228e-04
+    dP/dtheta_3: FD=-0.165053359726 analytic=-0.165056289421 residual=2.930e-06
+    dQ/dtheta_3: FD=-0.381615703107 analytic=-0.381632350987 residual=1.665e-05
+    dP/dtheta_5: FD=0.0594811529867 analytic=0.0594821446896 residual=9.917e-07
+    dQ/dtheta_5: FD=0.340295664291 analytic=0.340302326091 residual=6.662e-06
+    d2P/dtheta_2^2 (diagonal): FD=1.96117872535 analytic=1.96120911471 residual=3.039e-05
+    d2P/dtheta_3^2 (diagonal): FD=0.704093427162 analytic=0.704099655389 residual=6.228e-06
+    d2P/dtheta_5^2 (diagonal): FD=0.117094279752 analytic=0.117095255792 residual=9.760e-07
+  Mixed second derivatives (p != q), expect 0:
+    d2P/dtheta_2 dtheta_3 = -1.110e-12   d2Q/dtheta_2 dtheta_3 = -2.220e-12
+    d2P/dtheta_2 dtheta_5 = 0.000e+00   d2Q/dtheta_2 dtheta_5 = 2.220e-12
+    d2P/dtheta_3 dtheta_7 = 0.000e+00   d2Q/dtheta_3 dtheta_7 = 0.000e+00
+    d2P/dtheta_5 dtheta_11 = 0.000e+00   d2Q/dtheta_5 dtheta_11 = -2.220e-12
+  Exact additivity of finite twists (no theta_p - theta_q term):
+    p=2, q=3: P twist change both=0.12140163415 sum of singles=0.12140163415 residual=0.000e+00
+    p=2, q=3: Q twist change both=0.244319579994 sum of singles=0.244319579994 residual=8.882e-16
+    p=3, q=7: P twist change both=0.0196025068575 sum of singles=0.0196025068575 residual=0.000e+00
+    p=3, q=7: Q twist change both=0.0542691785067 sum of singles=0.0542691785067 residual=8.882e-16
+  -> twists enter only via cos(k theta_p) per location; the twist
+     Hessian of P and Q is diagonal. First/diagonal derivatives are
+     nonzero, mixed derivatives are zero (to rounding).
+
+CONCLUSION -- NUMERICAL EVIDENCE ONLY
+  Relative-phase fixing is NOT supplied by U_S / D_S alone in the
+  forms tested: (a) the delay pairing is a single-location seam sum;
+  (b) Q(a,b) sees a-b only through the test functions, with coefficient
+  (1/2)[H(a-b)+H(a+b)] from that same single-location sum, and the
+  packet Gram through multiplication by U_S is unchanged with a
+  difference-only kernel M(a,b)=M(0,b-a); (c) per-prime twists act
+  diagonally, d2/d theta_p d theta_q = 0 for p != q. No independent
+  cross coefficient depending on log n - log m (n != m) or
+  theta_p - theta_q (p != q) appears.
+  What would add relative-phase fixing: an operator that mixes
+  locations -- e.g. an intertwiner with a genuinely off-diagonal
+  kernel K(u,v) (not a function of u-v alone and not scalar
+  multiplication in tau), a principal-series map between packet
+  spaces, or a scattering operator acting on packet space whose
+  matrix elements couple distinct locations. That operator is
+  additional structure beyond U_S alone.
+
+runtime_seconds = 1.126
