@@ -1,0 +1,38 @@
+== 1. spherical c_p(T) vs layer-1 u_p(2T) ==
+p=2 T=0.7: |c|=0.887317810908 |u|=1.000000000000 |u-c|=1.360991e+00 ratio_resid=4.475e-16
+p=2 T=3.1: |c|=0.767521931513 |u|=1.000000000000 |u-c|=8.282590e-01 ratio_resid=1.110e-16
+p=2 T=14.0: |c|=1.149981419605 |u|=1.000000000000 |u-c|=1.634158e+00 ratio_resid=1.241e-16
+p=3 T=0.7: |c|=0.750383753848 |u|=1.000000000000 |u-c|=9.582439e-01 ratio_resid=4.965e-16
+p=3 T=3.1: |c|=1.401372614564 |u|=1.000000000000 |u-c|=1.694988e+00 ratio_resid=3.816e-17
+p=3 T=14.0: |c|=1.186510512288 |u|=1.000000000000 |u-c|=1.506628e+00 ratio_resid=4.163e-17
+p=5 T=0.7: |c|=0.629474629872 |u|=1.000000000000 |u-c|=5.864897e-01 ratio_resid=2.483e-16
+p=5 T=3.1: |c|=0.610671875646 |u|=1.000000000000 |u-c|=4.823837e-01 ratio_resid=1.110e-16
+p=5 T=14.0: |c|=0.896277018897 |u|=1.000000000000 |u-c|=1.091398e+00 ratio_resid=2.483e-16
+== 2. Tate gamma_p(1+i tau) vs u_p(tau) ==
+p=2 tau=1.4: |gamma|=0.887317810908 |u|=1.000000000000 |u-gamma|=5.360344e-01 ratio_resid=1.570e-16
+p=2 tau=6.2: |gamma|=0.767521931513 |u|=1.000000000000 |u-gamma|=2.984793e-01 ratio_resid=2.483e-16
+p=2 tau=28.0: |gamma|=1.149981419605 |u|=1.000000000000 |u-gamma|=9.068943e-01 ratio_resid=0.000e+00
+p=3 tau=1.4: |gamma|=0.750383753848 |u|=1.000000000000 |u-gamma|=4.793146e-01 ratio_resid=0.000e+00
+p=3 tau=6.2: |gamma|=1.401372614564 |u|=1.000000000000 |u-gamma|=1.276915e+00 ratio_resid=1.241e-16
+p=3 tau=28.0: |gamma|=1.186510512288 |u|=1.000000000000 |u-gamma|=1.036568e+00 ratio_resid=5.551e-17
+p=5 tau=1.4: |gamma|=0.629474629872 |u|=1.000000000000 |u-gamma|=4.429879e-01 ratio_resid=4.475e-16
+p=5 tau=6.2: |gamma|=0.610671875646 |u|=1.000000000000 |u-gamma|=4.158367e-01 ratio_resid=5.551e-17
+p=5 tau=28.0: |gamma|=0.896277018897 |u|=1.000000000000 |u-gamma|=7.767319e-01 ratio_resid=2.483e-16
+== 3. boundary convolution kernel: separation-only ==
+Q(0.000000,1.098612)=0.105689869550 Q(a+2.7,b+2.7)=0.105689869550 diff=8.327e-17 (grid truncation only)
+Q(0.693147,1.098612)=0.559942975135 Q(a+2.7,b+2.7)=0.559942975135 diff=0.000e+00 (grid truncation only)
+Q(1.000000,2.500000)=-0.088965027541 Q(a+2.7,b+2.7)=-0.088965027541 diff=0.000e+00 (grid truncation only)
+== 4. tensor factorization across primes: mixed derivative ==
+d2/dtheta_0dtheta_1 = 0.000e+00
+d2/dtheta_0dtheta_2 = 0.000e+00
+d2/dtheta_0dtheta_3 = 0.000e+00
+d2/dtheta_1dtheta_0 = 0.000e+00
+d2/dtheta_1dtheta_2 = -5.551e-09
+d2/dtheta_1dtheta_3 = 0.000e+00
+d2/dtheta_2dtheta_0 = 0.000e+00
+d2/dtheta_2dtheta_1 = -5.551e-09
+d2/dtheta_2dtheta_3 = 0.000e+00
+d2/dtheta_3dtheta_0 = 0.000e+00
+d2/dtheta_3dtheta_1 = 0.000e+00
+d2/dtheta_3dtheta_2 = 0.000e+00
+runtime_seconds=0.275
