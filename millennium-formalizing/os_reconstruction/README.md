@@ -66,8 +66,8 @@ This is only the abstract GNS step. Missing, in rough order of difficulty:
   only on observables supported in `x⁰ > 0`, with `θ` flipping time. Here `θ`
   acts on the whole algebra and positivity is for all `a ∈ A` — the abstract
   *-algebra GNS form, stronger/simpler than the OS hypothesis.
-- **Vacuum / cyclicity**: done in step 2 below, with `ω 1 = 1` as explicit
-  hypothesis. No cluster decomposition, so no uniqueness of vacuum.
+- **No vacuum vector / cyclicity**: `θ 1 = 1` and normalization `ω 1 = 1` are
+  not assumed, so no distinguished vacuum `Ω = [1]`, no cyclicity statement.
 - **No time translations / Hamiltonian**: the contraction semigroup
   `T(t) = e^{-tH}`, `H ≥ 0` self-adjoint, is the actual reconstruction output;
   nothing here. This needs a strongly continuous semigroup on the completion
@@ -81,48 +81,12 @@ This is only the abstract GNS step. Missing, in rough order of difficulty:
 
 ## Next formalizable steps (in order)
 
-1. ~~Vacuum + representation~~ — done, step 2 below.
+1. Add `θ_one`, `ω_one` hypotheses; vacuum vector in the completion, cyclicity
+   of the algebra action (needs a representation: left multiplication descends
+   to the quotient — boundedness is NOT automatic, that's a real lemma:
+   `form (a*b) (a*b) ≤ C form b b` fails in general without extra hypotheses).
 2. Abstract contraction semigroup from a one-parameter group of
    form-preserving algebra automorphisms commuting with `θ`; self-adjoint
    generator statement.
 3. Transfer-matrix gap ratio lemma (finite-dimensional first):
    `‖T|_{Ω⊥}‖ ≤ e^{-m}` iff spectral gap — separates positivity from gap.
-
-## Step 2 (2026-12-15): vacuum + representation boundedness
-
-Added to the same file, compiles on v4.35, no sorry, headline results
-(`θ_one`, `vacuum_cyclic`, `inner_rep_adjoint`,
-`norm_repCompletion_apply_le`, `repCompletion_coe_mk`) standard-three only.
-
-Proved:
-
-- `θ_one : θ 1 = 1` — derived from involution + anti-multiplicativity, not
-  assumed. `form_one_left : form 1 a = ω a`, `form_one_right`.
-- `null_left_ideal`: null space is a left ideal
-  (`form (a*b) (a*b) = form b (θ a * a * b) = 0` by the radical
-  characterization), so left multiplication descends to the pre-Hilbert
-  quotient with **no boundedness hypothesis**: `rep a`, with `rep_mk`,
-  `rep_one`, `rep_mul`, `rep_add`.
-- `inner_rep_adjoint : ⟪rep a x, y⟫ = ⟪x, rep (θ a) y⟫` — algebraic
-  `*-representation`, `θ a` is the adjoint.
-- Vacuum `Ω = [1]`: `norm_vacuum` (`‖Ω‖ = 1` under explicit hypothesis
-  `ω 1 = 1`), `inner_vacuum_mk : ⟪Ω, [a]⟫ = ω a`, `rep_vacuum`,
-  `vacuum_cyclic` (orbit of `Ω` is the whole pre-Hilbert space),
-  `denseRange_vacuum_orbit` (dense in the completion).
-- Boundedness is **not** automatic and is stated as the explicit hypothesis
-  `IsBoundedLeftMul S a C := 0 ≤ C ∧ ∀ b, re (form (a*b) (a*b)) ≤ C² · re (form b b)`.
-  Under it: seminorm bound on `A`, operator bound on the quotient,
-  `repCLM` with `‖repCLM‖ ≤ C`, and `repCompletion` — extension to a bounded
-  operator on the Hilbert-space completion via `LinearMap.extendOfNorm`,
-  with `repCompletion_coe_mk` (agreement on the dense subspace) and
-  `norm_repCompletion_apply_le` (`‖repCompletion x‖ ≤ C‖x‖`).
-
-Gaps / honesty:
-
-- No formalized counterexample showing boundedness can fail; the obstruction
-  is the standard unbounded-`*-algebra` phenomenon (CCR-type), cited, not
-  proved here. The hypothesis is exactly the missing input.
-- `repCompletion` is per-element under its own bound `C`; no bundled
-  `*-algebra → B(H)` map, no proof that bounds compose/multiply, no
-  `C*`-identity. Those are bookkeeping, not obstructions.
-- Still no semigroup/Hamiltonian, cluster, or gap (see gaps above).
