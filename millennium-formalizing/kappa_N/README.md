@@ -92,3 +92,45 @@ and must be stated with any κ claim. Prime sum truncated at log n ≤ 14σ.
 - Basis-specific: cosine window / Gaussian packets. κ is a property of
   (form, subspace, normalization), not of ζ alone.
 - No zeros inserted into any κ; validation diagonal only.
+
+## Extension (2026-12-15) — mpmath, L = 0.8, 0.9, 1.0
+
+`kappa_mp.py` (mpmath dps=70; logs `kappa_mp.log`, `kappa_mp_n64.log`).
+Same pole-killed cosine basis/definitions. Archimedean term assembled in the
+u-domain: digamma series summed to kernel `K(u)=e^{u/2}/(2 sinh u)`, harmonic
+divergence paired against the `1/(2u)` singularity (identity in script
+docstring), composite Gauss–Legendre panels ≤0.02, order 20, nodes computed
+in mpmath. Eigenpair by mpmath inverse iteration (float64 seed); residual
+`||By−κy||` ≤ ~1e-52 in the N=64 run. Validation: reproduces float64
+κ₃₂ at L=0.5/0.6/0.7 (1.3149e-2 / 7.6473e-5 / 6.3927e-8). Panel-halving at
+L=1.0, N=32: relative change 4.4e-27.
+
+| L | κ₃₂ | κ₄₀ | κ₆₄ | κ₆₄/κ₃₂ |
+|---|-----|-----|-----|---------|
+| 0.50 | 1.3149e-2 | 1.2918e-2 | — | — |
+| 0.60 | 7.6473e-5 | 7.4808e-5 | — | — |
+| 0.70 | 6.3927e-8 | 6.3721e-8 | — | — |
+| 0.80 | 6.1516e-12 | 5.9904e-12 | 5.9371e-12 | 0.965 |
+| 0.90 | 6.3803e-17 | 6.0272e-17 | 5.0580e-17 | 0.793 |
+| 1.00 | 2.4497e-23 | 2.1380e-23 | 1.7223e-23 | 0.703 |
+
+Plateau collapse continues and accelerates: κ₆₄ ratios per +0.1 in L are
+×8.5e-6 (0.8→0.9) and ×3.4e-7 (0.9→1.0), vs ×1/1196 at 0.6→0.7. κ values
+are upper bounds on the fixed-window infimum (still falling in N, slowest
+at L=1.0); no negative κ anywhere. The falsifier condition above (plateau
+bounded below ≳1e-7) is decisively not met.
+
+Near-null mode (N=64): concentrated in the lowest modes — energy fraction
+j<4 is ≥0.998 at L=0.8/0.9/1.0, participation ratio 1.9–2.4 modes,
+coefficients beyond j≈8 below 1e-4. In x-space a fixed sign-changing
+profile (g(0)≈1.71, one zero crossing, negative lobe, tail →0 at edge);
+outer-half L² mass falls 0.16 → 0.088 → 0.040 as L grows, i.e. the mode
+does not spread to fill the window — larger L mainly buys a cleaner tail
+truncation. In t-space ĝ peaks at t≈6.7–6.9 with 99.76–99.88% of spectral
+mass below γ₁≈14.13: the near-null direction hides below the first zero,
+consistent with the normalization warning above. Shape diagnostics are
+float64 post-processing of the mpmath eigenvector (identification only).
+
+Reproduce: `python3 kappa_mp.py | tee kappa_mp.log` (~2 min);
+`KAPPA_NMAX=64 python3 kappa_mp.py 0.8 0.9 1.0 | tee kappa_mp_n64.log` (~3 min).
+Numerical evidence only; no claim about RH.
