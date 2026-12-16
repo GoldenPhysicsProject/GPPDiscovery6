@@ -137,9 +137,10 @@ semigroup law, symmetric contractions, strong continuity at 0), generator
 domain via difference quotient, strong continuity at all times, generator
 symmetric and dissipative on its domain (so H = −G positive there),
 T s preserves domain and commutes with G. Compiles targeted v4.35,
-standard-three axioms, no sorry. Gaps: domain density, closedness,
-self-adjointness (Stone/Hille–Yosida), infinite-dimensional spectral
-theorem, mass gap — none claimed.
+standard-three axioms, no sorry. Gaps at step 3 (domain density and
+closedness closed in steps 4-5 below): self-adjointness
+(Stone/Hille–Yosida), infinite-dimensional spectral theorem,
+mass gap — none claimed.
 
 ## Step 4 (filed 2026-12-16, batch 4)
 
@@ -158,8 +159,9 @@ exit 0, no warnings, no sorry/admit/`native_decide`/bare
 `import Mathlib`; all nine headline theorems standard-three only
 (`#print axioms` in-file).
 
-Gaps remaining: closedness and self-adjointness of `G` (Stone /
-Hille–Yosida, absent from Mathlib), derivation of `T` itself from
+Gaps remaining after step 4 (closedness closed in step 5):
+self-adjointness of `G` (Stone / Hille–Yosida, absent from
+Mathlib), derivation of `T` itself from
 time translations on the GNS space (positive-time subalgebra +
 reflection identification — the semigroup is still assumed, not
 constructed), cluster decomposition, mass gap.
