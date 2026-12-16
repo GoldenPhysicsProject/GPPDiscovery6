@@ -1,0 +1,40 @@
+E = 389a1: y^2 + y = x^3 + x^2 - 2x,  P=(0,0), Q=(1,0)
+P+Q = (-2, -1), on curve: True
+
+Tate-limit canonical heights h(2^n R)/4^n:
+  P    0.000000000000  0.274653072167  0.299736909100  0.326242916729  0.326307899882  0.326545070171  0.326964549667  0.326974794998
+       successive diffs: 2.75e-01  2.51e-02  2.65e-02  6.50e-05  2.37e-04  4.19e-04  1.02e-05
+  Q    0.000000000000  0.447939867307  0.454133048722  0.470267696201  0.475523193826  0.476265455714  0.476691303594  0.476694403815
+       successive diffs: 4.48e-01  6.19e-03  1.61e-02  5.26e-03  7.42e-04  4.26e-04  3.10e-06
+  P+Q  0.693147180560  0.915890411532  0.916052540411  0.916695114013  0.919153683193  0.920754943038  0.920754956872  0.920755012286
+       successive diffs: 2.23e-01  1.62e-04  6.43e-04  2.46e-03  1.60e-03  1.38e-08  5.54e-08
+
+Height Gram matrix G = [[0.326974794997833, 0.058542906736409],
+                        [0.058542906736409, 0.476694403814856]]
+det G (computed regulator) = 0.152439783034828
+LMFDB heights:  hP=0.327000773651605 (diff -2.60e-05)
+                hQ=0.476711659343740 (diff -1.73e-05)
+LMFDB regulator = 0.152460177943144 (diff -2.04e-05)
+
+BSD prediction Reg_pred(Sha=1) = L*/(Omega*prod c) = 0.152460177943144
+ratio detG/Reg_pred = 0.999866227965   (= 1/|Sha| under BSD if saturated)
+
+Saturation audit: produced pairs, index m=|det A|, det Gram(W) vs m^2*Reg
+produced                 m         detGram(W)   ratio to Reg  sqrt ratio  ratio to Reg_pred
+P, Q                     1     0.152439783035    1.000000000 1.000000000        0.999866228
+P+Q, Q                   1     0.152436510827    0.999978534 0.999989267        0.999844765
+P+Q, P-Q                 2     0.609817182043    4.000380805 2.000095199        3.999845666
+2P, Q                    2     0.609809338300    4.000329351 2.000082336        3.999794219
+P, 2Q                    2     0.609777513529    4.000120581 2.000030145        3.999585477
+3P, Q                    3     1.372086971242    9.000845737 3.000140953        8.999641675
+2P+Q, P+2Q               3     1.372035821084    9.000510193 3.000085031        8.999306177
+2P, 2Q                   4     2.439289831248   16.001661657 4.000207702       15.999521083
+3P, 3Q                   9    12.349236397963   81.010587605 9.000588181       80.999750653
+
+Reading: ratio to Reg is m^2 exactly (saturation lemma); ratio to
+Reg_pred = m^2/|Sha| under BSD.  Here sqrt(ratio to Reg_pred) recovers
+the index m, certifying P,Q saturated (m=1) given analytic Sha=1;
+a non-square ratio would falsify the accounting (wrong points,
+wrong Sha, or BSD itself).  Numerical evidence only: heights are
+Tate-limit approximations, L*/Omega are LMFDB values, rank/generators
+are taken from LMFDB/Cremona, not reproved.
