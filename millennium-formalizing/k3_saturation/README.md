@@ -1,6 +1,8 @@
 # K3 saturation computation, step 1 — Kum(E_i × E_i)
 
-Filed 2026-12-16 for Turbo audit (step 1 in batch 3, step 2 closure in batch 4); not banked. Exact arithmetic only.
+Filed 2026-12-16 for Turbo audit (step 1 in batch 3, step 2 closure
+in batch 4, with `k3_saturation_step2.py` + log filed in batch 4);
+audited PASS at calibration scope; not banked. Exact arithmetic only.
 Reproduce: `python3 k3_saturation.py` (output in `k3_saturation.log`).
 
 ## Result
