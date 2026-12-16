@@ -1,8 +1,6 @@
 # OS reconstruction skeleton (2026-12-15)
 
-Filed for Turbo audit (batch 1 skeleton and step 2 in batch 2,
-2026-12-15; step 3 generator and ghost-pole falsifier in batch 3,
-2026-12-16); not banked.
+Filed for Turbo audit (batches 1-2 on 2026-12-15; step 3 and two-pole ghost falsifier in batch 3; step 4 dense domain and n-pole ghost test in batch 4, 2026-12-16); not banked.
 
 ## Compile
 
@@ -131,7 +129,7 @@ Gaps / honesty:
 
 ## Step 3 (filed 2026-12-16, batch 3)
 
-`SemigroupGenerator.lean` (253 lines): contraction semigroup → generator.
+`SemigroupGenerator.lean` (255 lines): contraction semigroup → generator.
 Mathlib v4.35 survey: finite-dimensional spectral theorem and Banach-algebra
 `exp` exist; no Stone theorem, no Hille–Yosida, no C₀-semigroup generator
 theory. Formalized by hand: `SymmetricContractionSemigroup` (T 0 = 1,
@@ -143,10 +141,34 @@ standard-three axioms, no sorry. Gaps: domain density, closedness,
 self-adjointness (Stone/Hille–Yosida), infinite-dimensional spectral
 theorem, mass gap — none claimed.
 
-## Ghost-pole falsifier (filed 2026-12-16, batch 3)
+## Step 4 (filed 2026-12-16, batch 4)
 
-`GhostPoleFalsifier.lean` (134 lines): for a two-pole exponential kernel
-with distinct rates, the reflected form splits as a sum of squares, one
-per pole; an explicit witness annihilating one mode shows reflection
-positivity forces both residues nonnegative. Two-pole finite falsifier
-only; no general spectral measure, continuum OS axiom, or mass-gap claim.
+Domain density, appended to `SemigroupGenerator.lean` (now 462 lines).
+Averaging approximants `avg h x = h⁻¹ • ∫ s in 0..h, T s x` (orbit
+extended to real time via `Real.toNNReal`): `tendsto_avg`
+(`avg h x → x` as `h ↓ 0`), `memDomain_avg` (for `h > 0`, `avg h x`
+is in the generator domain and `G (avg h x) = h⁻¹ • (T h x - x)`),
+`tendsto_generator_avg` (graph-norm convergence on the domain), and
+headline `dense_domain : Dense {x | MemDomain x}`. Needs
+`[CompleteSpace E]` (Bochner integral + `T t` commuting with it via
+`ContinuousLinearMap.integral_comp_comm`); in OS reconstruction `E`
+is the GNS Hilbert space, complete by construction. Compiles targeted
+on Lean v4.35 (`lake env lean` in `~/workspace/gppverify-toolchain`),
+exit 0, no warnings, no sorry/admit/`native_decide`/bare
+`import Mathlib`; all nine headline theorems standard-three only
+(`#print axioms` in-file).
+
+Gaps remaining: closedness and self-adjointness of `G` (Stone /
+Hille–Yosida, absent from Mathlib), derivation of `T` itself from
+time translations on the GNS space (positive-time subalgebra +
+reflection identification — the semigroup is still assumed, not
+constructed), cluster decomposition, mass gap.
+
+## Ghost-pole tests (batches 3-4)
+
+`GhostPoleFalsifier.lean` (batch 3, two poles) and
+`GhostPoleNPole.lean` (batch 4, n poles, 198 lines): reflected form
+splits as a sum of squares per pole; isolating weights expose any
+negative residue; reflection positivity iff all residues nonnegative
+(finite exponential kernel, distinct rates). No general spectral
+measure or continuum OS claim.
