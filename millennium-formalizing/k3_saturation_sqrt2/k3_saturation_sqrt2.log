@@ -1,0 +1,35 @@
+2-torsion points: 16
+incidence column sums |S_j|: [4, 4, 4, 4]
+B^T B (common 2-torsion counts):
+    [4, 1, 1, 2]
+    [1, 4, 1, 1]
+    [1, 1, 4, 1]
+    [2, 1, 1, 4]
+
+NS(A) Gram (F1,F2,D,G) determinant: -8
+NS(A) Gram signature: (1, 3, 0) (expect (1,3))
+
+C-block (C_i.C_j) = (G_A - B^T B)/2:
+    [-2, 0, 0, 0]
+    [0, -2, 0, 0]
+    [0, 0, -2, 1]
+    [0, 0, 1, -2]
+note C_D.C_G = 1: diagonal and graph strict transforms meet,
+unlike the E_i calibration where all four were disjoint.
+
+produced Gram: 20x20, diagonal entries [-2]
+det(Gram_produced) = -32768
+signature = (1, 19, 0) (expect (1,19,0))
+
+disc NS(X) = -32  (|disc| = det T_X = det diag(4,8) = 32)
+ratio det_produced / disc NS(X) = 1024 = 32 ^2
+=> produced sublattice index m = 32 in NS(X): INCOMPLETE.
+
+partial glue adjunction (production remains incomplete):
+  adjoin g[y2=0]: det Gram = -8192, ratio = 256 = 16^2, index m = 16
+  adjoin g[y2=1]: det Gram = -2048, ratio = 64 = 8^2, index m = 8
+
+Conclusion: second calibration, disc -32 (not -16), produced
+index 32, and after two glue classes still index 8: the audit
+quantifies incomplete production at every stage. Saturation
+would need three more independent order-2 glue classes.
