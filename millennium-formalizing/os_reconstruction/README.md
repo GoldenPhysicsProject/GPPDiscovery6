@@ -176,7 +176,7 @@ measure or continuum OS claim.
 ## Step 5 (filed 2026-12-16, batch 6)
 
 Resolvent surjectivity + closedness, appended to
-`SemigroupGenerator.lean` (now 755 lines). For `λ > 0`, the Laplace
+`SemigroupGenerator.lean` (now 756 lines). For `λ > 0`, the Laplace
 transform `resolvent λ y = ∫ t in Ioi 0, exp (-λ*t) • T t y`
 (integrable by exponential decay against the contraction bound) lies
 in the generator domain and solves `(λ - G) x = y`
