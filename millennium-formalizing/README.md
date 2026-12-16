@@ -1,6 +1,6 @@
 # Millennium formalizing batches (2026-12-15)
 
-Filed for Turbo audit (batches 1-2 on 2026-12-15, batches 3-4 on
+Filed for Turbo audit (batches 1-2 on 2026-12-15, batches 3-4 and 6 on
 2026-12-16); **not banked**.
 This is reading-vs-production infrastructure / obstruction bookkeeping,
 **not prize progress**: small proved pieces and one numerical diagnostic
@@ -88,6 +88,25 @@ Batch 4 Lean files compile targeted on Lean v4.35.0, standard-three
 axioms on headlines, no sorry/admit/native_decide/bare
 `import Mathlib`. Both scripts rerun byte-identical to filed logs.
 Tools sharper; not prize progress.
+
+## Batch 6 contents (2026-12-16, next audit round; batch 5 numbering
+was the local label for the converse filed in batch 4)
+
+- `os_reconstruction/SemigroupGenerator.lean` step 5 — resolvent
+  surjectivity (`lambda - G` surjective for `lambda > 0`, Laplace
+  transform in domain), dissipativity bound, sequential closedness
+  of the generator graph. Self-adjointness still not formalized.
+- `weil_positivity/` — finite Weil-positivity toy: Hankel Gram PSD
+  iff every residue nonnegative, positive definite iff every residue
+  positive, determinant audit. Finite poles only; not RH.
+- `k3_saturation_sqrt2/` — second K3 calibration, CM by Z[sqrt(-2)]:
+  disc -32, produced index 32, partial glue to index 8, deliberately
+  incomplete. Exact arithmetic; inputs labelled.
+- Updated `os_reconstruction/README.md` (step 5).
+
+Batch 6 Lean files compile targeted on Lean v4.35.0, standard-three
+axioms, no sorry/admit/native_decide/bare `import Mathlib`; K3 script
+rerun byte-identical. Tools sharper; not prize progress.
 
 ## Status labels
 
