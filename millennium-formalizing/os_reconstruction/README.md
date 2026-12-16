@@ -1,6 +1,6 @@
 # OS reconstruction skeleton (2026-12-15)
 
-Filed for Turbo audit (batches 1-2 on 2026-12-15; step 3 and two-pole ghost falsifier in batch 3; step 4 dense domain and n-pole ghost test in batch 4, 2026-12-16); not banked.
+Filed for Turbo audit (batches 1-2 on 2026-12-15; step 3 and two-pole ghost falsifier in batch 3; step 4 dense domain and n-pole ghost test in batch 4, step 5 resolvent/closedness in batch 6, 2026-12-16); not banked.
 
 ## Compile
 
@@ -172,3 +172,30 @@ splits as a sum of squares per pole; isolating weights expose any
 negative residue; reflection positivity iff all residues nonnegative
 (finite exponential kernel, distinct rates). No general spectral
 measure or continuum OS claim.
+
+## Step 5 (filed 2026-12-16, batch 6)
+
+Resolvent surjectivity + closedness, appended to
+`SemigroupGenerator.lean` (now 755 lines). For `λ > 0`, the Laplace
+transform `resolvent λ y = ∫ t in Ioi 0, exp (-λ*t) • T t y`
+(integrable by exponential decay against the contraction bound) lies
+in the generator domain and solves `(λ - G) x = y`
+(`memDomain_resolvent`, `resolvent_surjective` — the Hille–Yosida
+range condition). Proof: shift identity
+`T h (resolvent λ y) = exp (λh) • (resolvent λ y - ∫₀ʰ exp (-λt) T t y)`
+via finite-interval limits, then difference quotient
+`→ λx - y` using `(exp (λh)-1)/h → λ` and the step-4 averaging limit.
+Dissipativity bound `λ‖x‖ ≤ ‖(λ-G)x‖` on the domain
+(`norm_le_resolvent_apply`), and sequential closedness of the graph
+(`generator_closed_seq`: `uₙ` in domain, `uₙ → x`, `G uₙ → z` implies
+`x` in domain and `G x = z`, via resolvent at `λ = 1` + the bound).
+Needs `[CompleteSpace E]` as in step 4. Compiles targeted on Lean
+v4.35 (`lake env lean` in `~/workspace/gppverify-toolchain`), exit 0,
+no sorry/admit/`native_decide`/bare `import Mathlib`; all four new
+headline theorems standard-three only (`#print axioms` in-file).
+
+Gaps remaining: self-adjointness of `G`/`H` (Stone / infinite-dim
+spectral theorem, absent from Mathlib — dense domain + closed +
+symmetric + range condition is most of the way, but the final
+identification is not formalized), derivation of `T` from GNS time
+translations, cluster decomposition, mass gap.
