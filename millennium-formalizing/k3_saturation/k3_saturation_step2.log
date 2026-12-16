@@ -1,0 +1,30 @@
+Glue classes g_M = (1/2) sum_{p in M} e_p:
+  g[y2=0]: |M|=8, norm -4, pairings with e_p in {0,-1}, with C_j ['2', '1', '1', '1']  [F1 translates y=(0,0) and y=(1,0)]
+  g[y2=1]: |M|=8, norm -4, pairings with e_p in {0,-1}, with C_j ['0', '1', '1', '1']  [F1 translates y=(0,1) and y=(1,1)]
+  g[y1=0]: |M|=8, norm -4, pairings with e_p in {0,-1}, with C_j ['2', '1', '1', '1']  [F1 translates y=(0,0) and y=(0,1)]
+  g[x2=0]: |M|=8, norm -4, pairings with e_p in {0,-1}, with C_j ['1', '2', '1', '1']  [F2 translates x=(0,0) and x=(1,0)]
+  g[x1=0]: |M|=8, norm -4, pairings with e_p in {0,-1}, with C_j ['1', '2', '1', '1']  [F2 translates x=(0,0) and x=(0,1)]
+pairwise glue pairings:
+    ['-4', '0', '-2', '-2', '-2']
+    ['0', '-4', '-2', '-2', '-2']
+    ['-2', '-2', '-4', '-2', '-2']
+    ['-2', '-2', '-2', '-4', '-2']
+    ['-2', '-2', '-2', '-2', '-4']
+
+Index progression:
+step 0: det Gram = -16384, ratio to disc NS(X) = 1024 = 32^2, index m = 32
+adjoin g[y2=0] [F1 translates y=(0,0) and y=(1,0)]; pivot replaces basis vector e(0, 0, 0, 0) (coefficient 1/2)
+step 1: det Gram = -4096, ratio to disc NS(X) = 256 = 16^2, index m = 16
+adjoin g[y2=1] [F1 translates y=(0,1) and y=(1,1)]; pivot replaces basis vector e(0, 0, 0, 1) (coefficient 1/2)
+step 2: det Gram = -1024, ratio to disc NS(X) = 64 = 8^2, index m = 8
+adjoin g[y1=0] [F1 translates y=(0,0) and y=(0,1)]; pivot replaces basis vector e(0, 0, 1, 0) (coefficient -1/2)
+step 3: det Gram = -256, ratio to disc NS(X) = 16 = 4^2, index m = 4
+adjoin g[x2=0] [F2 translates x=(0,0) and x=(1,0)]; pivot replaces basis vector e(0, 1, 0, 0) (coefficient -1/2)
+step 4: det Gram = -64, ratio to disc NS(X) = 4 = 2^2, index m = 2
+adjoin g[x1=0] [F2 translates x=(0,0) and x=(0,1)]; pivot replaces basis vector e(1, 0, 0, 0) (coefficient -1/2)
+step 5: det Gram = -16, ratio to disc NS(X) = 1 = 1^2, index m = 1
+
+Final basis: ['g[y2=0]', 'g[y2=1]', 'g[y1=0]', 'e(0, 0, 1, 1)', 'g[x2=0]', 'e(0, 1, 0, 1)', 'e(0, 1, 1, 0)', 'e(0, 1, 1, 1)', 'g[x1=0]', 'e(1, 0, 0, 1)', 'e(1, 0, 1, 0)', 'e(1, 0, 1, 1)', 'e(1, 1, 0, 0)', 'e(1, 1, 0, 1)', 'e(1, 1, 1, 0)', 'e(1, 1, 1, 1)', 'C1', 'C2', 'C3', 'C4']
+Generated lattice is integral, even, contained in NS(X) (all
+generators are divisor classes), det = -16 = disc NS(X),
+hence it equals NS(X): saturation achieved, index 32 -> 1.
