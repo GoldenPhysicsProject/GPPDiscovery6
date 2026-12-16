@@ -1,0 +1,66 @@
+BSD saturation audit, nontrivial Sha (numerical only, not filed)
+ratio for index-m production = m^2/|Sha| under BSD
+
+[571.b1 (Cremona 571b1), rank 0, Reg=1 (empty Gram det)]
+  L*                    = 1.729365025087444
+  Omega                 = 0.432341256271861
+  Reg (produced, m=1)   = 1
+  prod c_p = 1, |tors| = 1
+  analytic Sha = L*|tors|^2/(Omega*Reg*prod c) = 4.000000000000
+  Reg_pred(Sha=1)       = 4
+  ratio det/Reg_pred    = 0.250000000000   (expect 1/|Sha| = 0.25)
+  inverse ratio         = 4.000000000000   (expect |Sha| = 4 = 2^2)
+  sqrt(inverse ratio)   = 2.000000000000   (expect 2)
+  LMFDB sha_an          = 4.0 (exact in database)
+  NOTE label trap: Cremona 571a1 is a different curve
+       (y^2+y=x^3+x^2-4x+2, rank 2, Sha=1).  Sha=4 is 571.b1.
+
+[154560.ga1] point checks: P=(69146,11385) and (69121,0) on curve: OK
+  Tate height estimate n=0: 11.143975490156
+  Tate height estimate n=1: 5.136143653328
+  Tate height estimate n=2: 2.999662800701
+  Tate height estimate n=3: 2.800408831038
+  Tate height estimate n=4: 2.671675058696
+  Tate height estimate n=5: 2.656824110765
+  Tate height estimate n=6: 2.647582819238
+  Tate height estimate n=7: 2.647250390823
+  hhat(P) Tate n=7      = 2.647250390823
+  hhat(P) LMFDB         = 2.646812949843
+  diff                  = +4.374e-04 (rel 1.653e-04)
+
+Using LMFDB regulator:
+[154560.ga1 (Cremona 154560bp5), rank 1]
+  L*                    = 9.623779621336595
+  Omega                 = 0.1136246190667183
+  Reg (produced, m=1)   = 2.646812949843008
+  prod c_p = 32, |tors| = 2
+  analytic Sha = L*|tors|^2/(Omega*Reg*prod c) = 4.000000000000
+  Reg_pred(Sha=1)       = 10.58725179937203
+  ratio det/Reg_pred    = 0.250000000000   (expect 1/|Sha| = 0.25)
+  inverse ratio         = 4.000000000000   (expect |Sha| = 4 = 2^2)
+  sqrt(inverse ratio)   = 2.000000000000   (expect 2)
+
+Using independently computed Tate height as regulator:
+[154560.ga1 (Cremona 154560bp5), rank 1 (Tate height)]
+  L*                    = 9.623779621336595
+  Omega                 = 0.1136246190667183
+  Reg (produced, m=1)   = 2.647250390823416
+  prod c_p = 32, |tors| = 2
+  analytic Sha = L*|tors|^2/(Omega*Reg*prod c) = 3.999339025909
+  Reg_pred(Sha=1)       = 10.58725179937203
+  ratio det/Reg_pred    = 0.250041317708   (expect 1/|Sha| = 0.25)
+  inverse ratio         = 3.999339025909   (expect |Sha| = 4 = 2^2)
+  sqrt(inverse ratio)   = 1.999834749650   (expect 2)
+
+Index table for |Sha| = 4 (ratio = m^2/4):
+  m=1: ratio = 0.2500
+  m=2: ratio = 1.0000   <-- ratio 1, indistinguishable from (m,|Sha|)=(1,1)
+  m=3: ratio = 2.2500
+  m=4: ratio = 4.0000
+  m=5: ratio = 6.2500
+  m=6: ratio = 9.0000
+
+Conclusion: saturated production with |Sha|=4 gives ratio 1/4,
+a reciprocal square.  The audit measures m^2/|Sha|, never m alone;
+separating missing production from Sha needs independent input
+(descent / Selmer bounds), exactly as in the rank>=2 programme.
