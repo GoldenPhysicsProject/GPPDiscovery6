@@ -1,6 +1,6 @@
 # Millennium formalizing batches (2026-12-15)
 
-Filed for Turbo audit (batches 1-2 on 2026-12-15, batch 3 on
+Filed for Turbo audit (batches 1-2 on 2026-12-15, batches 3-4 on
 2026-12-16); **not banked**.
 This is reading-vs-production infrastructure / obstruction bookkeeping,
 **not prize progress**: small proved pieces and one numerical diagnostic
@@ -57,6 +57,38 @@ has to be produced.
   hides below the first zero γ₁. Numerical evidence only; no claim
   about RH. Details and falsifiers in `kappa_N/README.md`.
 
+## Batch 3 contents (2026-12-16, third audit round)
+
+- `os_reconstruction/SemigroupGenerator.lean` step 3, `GhostPoleFalsifier.lean`
+  (two-pole), `pnp/ShannonCounting.lean`, `k3_saturation/` step 1
+  (index 32), `bsd_saturation/` (389a1 numerical audit),
+  `ConstantWeightObstruction.lean`. See Week 29 batch-3 entry for scope.
+
+## Batch 4 contents (2026-12-16, fourth audit round)
+
+- `SaturationIndexConverse.lean` — saturation criterion both ways:
+  Gram determinant equals index squared times target determinant;
+  index 1 iff determinants match.
+- `k3_saturation/k3_saturation_step2.py` + log + updated README —
+  five glue classes halve the index 32 -> 16 -> 8 -> 4 -> 2 -> 1;
+  produced lattice equals `NS(X)` on the calibration example.
+  Exact arithmetic; `rho`/`disc` remain inputs, not Hodge progress.
+- `os_reconstruction/GhostPoleNPole.lean` — n-pole ghost test:
+  reflection positivity iff all residues nonnegative (finite kernel).
+- `os_reconstruction/SemigroupGenerator.lean` step 4 — generator
+  domain dense via averaging approximants under `[CompleteSpace E]`.
+  Still no closedness/self-adjointness or mass gap.
+- `bsd_saturation_sha/` — numerical audit with nontrivial Sha:
+  ratio measures `m^2/|Sha|`, never `m` alone (571.b1 and
+  154560.ga1, analytic Sha 4). Numerical/LMFDB inputs, not BSD progress.
+- `PLAIN-SUMMARY.md` — plain-language summary of the whole factory.
+- Updated `os_reconstruction/README.md` and `k3_saturation/README.md`.
+
+Batch 4 Lean files compile targeted on Lean v4.35.0, standard-three
+axioms on headlines, no sorry/admit/native_decide/bare
+`import Mathlib`. Both scripts rerun byte-identical to filed logs.
+Tools sharper; not prize progress.
+
 ## Status labels
 
 - Lean: batch 1 three files and batch 2 three files
@@ -72,34 +104,3 @@ has to be produced.
   compare against the filed logs.
 - K3 note: design only; discriminant value still to be pinned from a
   cited source before any computation.
-
-## Batch 3 contents (2026-12-16, third audit round)
-
-- `os_reconstruction/SemigroupGenerator.lean` — OS step 3: symmetric
-  contraction semigroup, generator symmetric and dissipative on its
-  domain (`H = -G` positive there), domain preserved by `T s`.
-  No domain density, closedness/self-adjointness (Stone/Hille-Yosida),
-  no derivation of `T` from time translations, no mass gap.
-- `os_reconstruction/GhostPoleFalsifier.lean` — two-pole reflection-
-  positivity falsifier: reflected form is a sum of squares per pole and
-  an explicit witness forces both residues nonnegative. Finite test
-  only.
-- `pnp/ShannonCounting.lean` + README — circuit-description counting:
-  most Boolean functions have no small description; diagonal lemma.
-  Barrier/counting infrastructure, not P vs NP progress.
-- `k3_saturation/` — exact-arithmetic audit on `Kum(E_i x E_i)`:
-  `disc NS(X) = -16`, produced Gram det `-16384`, index `32`; glue
-  classes still missing. Audit instrument, not Hodge progress.
-- `bsd_saturation/` — numerical saturation audit on 389a1 (Tate-limit
-  heights, LMFDB inputs): ratio recovers produced-sublattice index.
-  Numerical evidence only, not BSD progress.
-- `ConstantWeightObstruction.lean` — two-test-function certificate: if
-  weighted/unweighted ratios differ, no constant weight works at both;
-  quantitative half-gap miss. Abstract obstruction only; ratio inputs
-  are hypotheses, operator weight not derived.
-- Updated `os_reconstruction/README.md` for step 3 and ghost pole.
-
-Batch 3 Lean files compile targeted on Lean v4.35.0, standard-three
-axioms on headline results, no sorry/admit/native_decide/bare
-`import Mathlib`. K3 script is exact arithmetic; BSD script/log are
-numerical only.
