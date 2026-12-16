@@ -3,11 +3,14 @@ import Mathlib.Analysis.InnerProductSpace.Symmetric
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Topology.Algebra.Order.Group
+import Mathlib.MeasureTheory.Integral.ExpDecay
+import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
 # OS step 3: contraction semigroup → symmetric dissipative generator
 
-Filed 2026-12-16 for Turbo audit (Millennium batches 3-4; step 4 dense domain in batch 4); not banked.
+Filed 2026-12-16 for Turbo audit (step 3 batch 3, step 4 batch 4, step 5 batch 6); not banked.
 
 Mathlib survey (v4.35): the finite-dimensional spectral theorem for
 self-adjoint operators exists (`LinearMap.IsSymmetric.diagonalization`,
@@ -447,6 +450,293 @@ theorem dense_domain : Dense {x : E | S.MemDomain x} := by
   exact (S.memDomain_avg (Real.toNNReal_pos.mpr (inv_pos.mpr (by positivity : (0 : ℝ) < n + 1))) x).1
 
 
+
+/-! ## Step 5 (2026-12-16, batch 6): resolvent surjectivity + closedness
+
+For `λ > 0` the Laplace transform
+`resolvent λ y = ∫ t in Ioi 0, exp (-λ*t) • T t y`
+lies in the generator domain and `(λ - G) (resolvent λ y) = y`:
+the resolvent equation, i.e. `λ - G` is surjective for every `λ > 0`.
+Together with the dissipativity bound `λ‖x‖ ≤ ‖(λ-G)x‖` on the domain
+this gives sequential closedness of the graph of `G`. This is the
+Hille–Yosida range condition earned by hand for contraction semigroups.
+Still not proved: self-adjointness of `G`/`H` (needs Stone / spectral
+theorem in infinite dimensions, absent from Mathlib), derivation of `T`
+from GNS time translations, cluster decomposition, mass gap. -/
+
+omit [CompleteSpace E] in
+theorem norm_orbit_le (y : E) (t : ℝ) : ‖S.orbit y t‖ ≤ ‖y‖ :=
+  S.T_contraction _ y
+
+omit [CompleteSpace E] in
+theorem continuous_laplaceIntegrand (lam : ℝ) (y : E) :
+    Continuous fun t : ℝ => Real.exp (-lam * t) • S.orbit y t :=
+  (Real.continuous_exp.comp (continuous_const.mul continuous_id)).smul
+    (S.continuous_orbit y)
+
+omit [CompleteSpace E] in
+theorem integrableOn_laplaceIntegrand {lam : ℝ} (hlam : 0 < lam) (y : E) :
+    MeasureTheory.IntegrableOn
+      (fun t : ℝ => Real.exp (-lam * t) • S.orbit y t) (Set.Ioi 0) := by
+  have hbig : (S.orbit y) =O[Filter.atTop] fun t : ℝ => Real.exp (0 * t) := by
+    refine Asymptotics.IsBigO.of_bound ‖y‖ ?_
+    filter_upwards with t
+    simp only [zero_mul, Real.exp_zero, norm_one, mul_one]
+    exact S.norm_orbit_le y t
+  have h := integrableOn_exp_neg_smul_of_isBigO_exp
+    (a := 0) (b := lam) (c := 0)
+    ((S.continuous_orbit y).continuousOn.locallyIntegrableOn measurableSet_Ici)
+    hbig hlam
+  exact h.mono_set Set.Ioi_subset_Ici_self
+
+/-- Laplace-transform resolvent candidate `(λ - G)⁻¹ y`. -/
+noncomputable def resolvent (lam : ℝ) (y : E) : E :=
+  ∫ t in Set.Ioi 0, Real.exp (-lam * t) • S.orbit y t
+
+theorem T_resolvent {lam : ℝ} (hlam : 0 < lam) (y : E) (h : ℝ≥0) :
+    S.T h (S.resolvent lam y)
+      = Real.exp (lam * h) • (S.resolvent lam y
+          - ∫ t in (0 : ℝ)..(h : ℝ), Real.exp (-lam * t) • S.orbit y t) := by
+  set f : ℝ → E := fun t => Real.exp (-lam * t) • S.orbit y t with hf
+  have hint : MeasureTheory.IntegrableOn f (Set.Ioi 0) :=
+    S.integrableOn_laplaceIntegrand hlam y
+  have hcont : Continuous f := S.continuous_laplaceIntegrand lam y
+  -- finite-interval identity
+  have hfin : ∀ R : ℝ, 0 ≤ R →
+      S.T h (∫ t in (0 : ℝ)..R, f t)
+        = Real.exp (lam * h) • ∫ t in (h : ℝ)..R + (h : ℝ), f t := by
+    intro R hR
+    have hT : S.T h (∫ t in (0 : ℝ)..R, f t)
+        = ∫ t in (0 : ℝ)..R, S.T h (f t) := by
+      unfold intervalIntegral
+      rw [map_sub]
+      congr 1 <;>
+        exact ((S.T h).integral_comp_comm
+          (hcont.integrableOn_Ioc)).symm
+    rw [hT, ← intervalIntegral.integral_smul]
+    trans ∫ t in (0 : ℝ)..R, Real.exp (lam * h) • f (t + (h : ℝ))
+    · apply intervalIntegral.integral_congr
+      intro t ht
+      rw [Set.uIcc_of_le hR] at ht
+      have ht0 : 0 ≤ t := ht.1
+      simp only [hf]
+      rw [map_smul, S.T_orbit ht0 h y, smul_smul]
+      congr 1
+      rw [← Real.exp_add]
+      congr 1
+      ring
+    · rw [intervalIntegral.integral_smul,
+        intervalIntegral.integral_smul,
+        intervalIntegral.integral_comp_add_right]
+      simp [add_comm]
+  -- pass R → ∞
+  have hlim1 : Tendsto (fun R : ℝ => ∫ t in (0 : ℝ)..R, f t)
+      Filter.atTop (𝓝 (S.resolvent lam y)) :=
+    MeasureTheory.intervalIntegral_tendsto_integral_Ioi 0 hint tendsto_id
+  have hlim2 : Tendsto (fun R : ℝ => ∫ t in (h : ℝ)..R + (h : ℝ), f t)
+      Filter.atTop (𝓝 (∫ t in Set.Ioi (h : ℝ), f t)) :=
+    MeasureTheory.intervalIntegral_tendsto_integral_Ioi (h : ℝ)
+      (hint.mono_set (Set.Ioi_subset_Ioi h.2))
+      (tendsto_atTop_add_const_right _ _ tendsto_id)
+  have hlimL : Tendsto (fun R : ℝ => S.T h (∫ t in (0 : ℝ)..R, f t))
+      Filter.atTop (𝓝 (S.T h (S.resolvent lam y))) :=
+    ((S.T h).continuous.tendsto _).comp hlim1
+  have hlimR : Tendsto
+      (fun R : ℝ => Real.exp (lam * h) • ∫ t in (h : ℝ)..R + (h : ℝ), f t)
+      Filter.atTop
+      (𝓝 (Real.exp (lam * h) • ∫ t in Set.Ioi (h : ℝ), f t)) :=
+    tendsto_const_nhds.smul hlim2
+  have heq : S.T h (S.resolvent lam y)
+      = Real.exp (lam * h) • ∫ t in Set.Ioi (h : ℝ), f t := by
+    apply tendsto_nhds_unique hlimL
+    apply hlimR.congr'
+    filter_upwards [Filter.eventually_ge_atTop 0] with R hR
+    exact (hfin R hR).symm
+  rw [heq]
+  have hsplit : (∫ t in (0 : ℝ)..(h : ℝ), f t)
+        + ∫ t in Set.Ioi (h : ℝ), f t = S.resolvent lam y :=
+    intervalIntegral.integral_interval_add_Ioi'
+      (hcont.intervalIntegrable _ _)
+      (hint.mono_set (Set.Ioi_subset_Ioi h.2))
+  rw [← hsplit]
+  simp
+
+/-- Headline step 5a: the Laplace transform lies in the generator domain
+and solves the resolvent equation `(λ - G) x = y`. -/
+theorem memDomain_resolvent {lam : ℝ} (hlam : 0 < lam) (y : E) :
+    S.MemDomain (S.resolvent lam y)
+      ∧ lam • S.resolvent lam y - S.generator (S.resolvent lam y) = y := by
+  set x := S.resolvent lam y with hx
+  have hquot : ∀ h : ℝ≥0, 0 < h →
+      S.diffQuot x h
+        = ((Real.exp (lam * h) - 1) / (h : ℝ)) • x
+          - Real.exp (lam * h) • ((h : ℝ)⁻¹
+              • ∫ t in (0 : ℝ)..(0 : ℝ) + (h : ℝ),
+                  Real.exp (-lam * t) • S.orbit y t) := by
+    intro h hh
+    have hh' : (0 : ℝ) < h := by exact_mod_cast hh
+    unfold diffQuot
+    rw [hx, S.T_resolvent hlam y h]
+    simp only [zero_add]
+    have hcoeff : (h : ℝ)⁻¹ * Real.exp (lam * h) - (h : ℝ)⁻¹
+        = (Real.exp (lam * h) - 1) / (h : ℝ) := by
+      field_simp
+    rw [← hcoeff]
+    module
+  -- coefficient `(exp (λh) - 1)/h → λ`
+  have hderiv : HasDerivAt (fun u : ℝ => Real.exp (lam * u)) lam 0 := by
+    have h := ((hasDerivAt_id (0 : ℝ)).const_mul lam).exp
+    simpa using h
+  have hcoeff : Tendsto
+      (fun h : ℝ≥0 => (Real.exp (lam * h) - 1) / (h : ℝ))
+      (nhdsWithin 0 (Set.Ioi 0)) (𝓝 lam) := by
+    have hreal : Tendsto (fun u : ℝ => (Real.exp (lam * u) - 1) / u)
+        (nhdsWithin 0 (Set.Ioi 0)) (𝓝 lam) := by
+      have h := hderiv.tendsto_slope_zero_right
+      apply h.congr'
+      filter_upwards [self_mem_nhdsWithin] with u hu
+      simp only [Set.mem_Ioi] at hu
+      simp [smul_eq_mul, div_eq_inv_mul]
+    apply hreal.comp
+    apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
+    · exact (continuous_subtype_val.tendsto 0).mono_left nhdsWithin_le_nhds
+    · filter_upwards [self_mem_nhdsWithin] with h hh
+      simp only [Set.mem_Ioi] at hh ⊢
+      exact_mod_cast hh
+  have hexp : Tendsto (fun h : ℝ≥0 => Real.exp (lam * h))
+      (nhdsWithin 0 (Set.Ioi 0)) (𝓝 1) := by
+    have h : Continuous fun h : ℝ≥0 => Real.exp (lam * (h : ℝ)) :=
+      Real.continuous_exp.comp (continuous_const.mul continuous_subtype_val)
+    have hlim : Tendsto (fun h : ℝ≥0 => Real.exp (lam * (h : ℝ)))
+        (nhdsWithin 0 (Set.Ioi 0)) (𝓝 (Real.exp (lam * ((0 : ℝ≥0) : ℝ)))) :=
+      (h.tendsto 0).mono_left nhdsWithin_le_nhds
+    simpa using hlim
+  have havg : Tendsto
+      (fun h : ℝ≥0 => (h : ℝ)⁻¹
+        • ∫ t in (0 : ℝ)..(0 : ℝ) + (h : ℝ),
+            Real.exp (-lam * t) • S.orbit y t)
+      (nhdsWithin 0 (Set.Ioi 0)) (𝓝 y) := by
+    have h := tendsto_average (S.continuous_laplaceIntegrand lam y) 0
+    simpa [S.orbit_zero, neg_mul] using h
+  have hlim : Tendsto (S.diffQuot x) (nhdsWithin 0 (Set.Ioi 0))
+      (𝓝 (lam • x - y)) := by
+    have hlim2 := (hcoeff.smul (tendsto_const_nhds (x := x))).sub (hexp.smul havg)
+    simp only [one_smul] at hlim2
+    apply Tendsto.congr' _ hlim2
+    filter_upwards [self_mem_nhdsWithin] with h hh
+    simp only [Set.mem_Ioi] at hh
+    rw [hquot h hh]
+  refine ⟨⟨_, hlim⟩, ?_⟩
+  rw [S.generator_eq_of_tendsto hlim]
+  simp [hx]
+
+/-- Headline step 5b: `λ - G` is surjective for every `λ > 0`
+(the Hille–Yosida range condition). -/
+theorem resolvent_surjective {lam : ℝ} (hlam : 0 < lam) (y : E) :
+    ∃ x : E, S.MemDomain x ∧ lam • x - S.generator x = y :=
+  ⟨S.resolvent lam y, S.memDomain_resolvent hlam y⟩
+
+omit [CompleteSpace E] in
+/-- Dissipativity bound: `λ‖x‖ ≤ ‖(λ - G)x‖` on the domain. -/
+theorem norm_le_resolvent_apply {lam : ℝ} (_hlam : 0 < lam) {x : E}
+    (hx : S.MemDomain x) :
+    lam * ‖x‖ ≤ ‖lam • x - S.generator x‖ := by
+  rcases eq_or_ne x 0 with rfl | hx0
+  · simp
+  have hinner : lam * ‖x‖ ^ 2 ≤ ⟪lam • x - S.generator x, x⟫ := by
+    rw [inner_sub_left, inner_smul_left]
+    simp only [RCLike.conj_to_real, real_inner_self_eq_norm_sq]
+    have hd := S.generator_dissipative hx
+    linarith
+  have hcs : ⟪lam • x - S.generator x, x⟫
+      ≤ ‖lam • x - S.generator x‖ * ‖x‖ := real_inner_le_norm _ _
+  have hxpos : 0 < ‖x‖ := norm_pos_iff.mpr hx0
+  nlinarith [hinner, hcs, hxpos, _hlam]
+
+/-- Headline step 5c: the generator graph is sequentially closed.
+If `xₙ` are in the domain, `xₙ → x`, and `G xₙ → z`, then `x` is in
+the domain and `G x = z`. Proof via resolvent surjectivity at `λ = 1`
+plus the dissipativity bound. -/
+theorem generator_closed_seq {x z : E} {u : ℕ → E}
+    (hu : ∀ n, S.MemDomain (u n))
+    (hux : Tendsto u Filter.atTop (𝓝 x))
+    (huz : Tendsto (fun n => S.generator (u n)) Filter.atTop (𝓝 z)) :
+    S.MemDomain x ∧ S.generator x = z := by
+  obtain ⟨w, hw, hweq⟩ := S.resolvent_surjective one_pos (x - z)
+  -- `(1 - G)(u n - w) → 0`
+  have hdiff : Tendsto
+      (fun n => (1 : ℝ) • (u n - w) - S.generator (u n - w))
+      Filter.atTop (𝓝 0) := by
+    have hsub : ∀ n, S.MemDomain (u n - w) ∧
+        S.generator (u n - w) = S.generator (u n) - S.generator w := by
+      intro n
+      have hquot : ∀ t : ℝ≥0,
+          S.diffQuot (u n - w) t
+            = S.diffQuot (u n) t - S.diffQuot w t := by
+        intro t
+        unfold diffQuot
+        rw [map_sub, sub_sub_sub_comm, smul_sub]
+      have hlim : Tendsto (S.diffQuot (u n - w))
+          (nhdsWithin 0 (Set.Ioi 0))
+          (𝓝 (S.generator (u n) - S.generator w)) := by
+        rw [funext hquot]
+        exact (S.tendsto_diffQuot_generator (hu n)).sub
+          (S.tendsto_diffQuot_generator hw)
+      exact ⟨⟨_, hlim⟩, S.generator_eq_of_tendsto hlim⟩
+    have heq : ∀ n, (1 : ℝ) • (u n - w) - S.generator (u n - w)
+        = (u n - S.generator (u n)) - (x - z) := by
+      intro n
+      rw [(hsub n).2]
+      have hw' : w - S.generator w = x - z := by
+        have := hweq
+        simpa using this
+      simp only [one_smul]
+      rw [← hw']
+      abel
+    rw [funext heq]
+    have hlim : Tendsto (fun n => (u n - S.generator (u n)) - (x - z))
+        Filter.atTop (𝓝 ((x - z) - (x - z))) :=
+      (hux.sub huz).sub tendsto_const_nhds
+    simpa using hlim
+  -- dissipativity bound forces `u n - w → 0`
+  have hnorm : Tendsto (fun n => ‖u n - w‖) Filter.atTop (𝓝 0) := by
+    apply squeeze_zero (fun n => norm_nonneg _) _ (tendsto_zero_iff_norm_tendsto_zero.mp hdiff)
+    intro n
+    have hsub : S.MemDomain (u n - w) := by
+      have hquot : ∀ t : ℝ≥0,
+          S.diffQuot (u n - w) t
+            = S.diffQuot (u n) t - S.diffQuot w t := by
+        intro t
+        unfold diffQuot
+        rw [map_sub, sub_sub_sub_comm, smul_sub]
+      have hlim : Tendsto (S.diffQuot (u n - w))
+          (nhdsWithin 0 (Set.Ioi 0))
+          (𝓝 (S.generator (u n) - S.generator w)) := by
+        rw [funext hquot]
+        exact (S.tendsto_diffQuot_generator (hu n)).sub
+          (S.tendsto_diffQuot_generator hw)
+      exact ⟨_, hlim⟩
+    have h := S.norm_le_resolvent_apply one_pos hsub
+    simpa using h
+  have huw : Tendsto u Filter.atTop (𝓝 w) := by
+    have h : Tendsto (fun n => u n - w) Filter.atTop (𝓝 0) :=
+      tendsto_zero_iff_norm_tendsto_zero.mpr hnorm
+    have := h.add (tendsto_const_nhds (x := w))
+    simpa using this
+  have hwx : w = x := tendsto_nhds_unique huw hux
+  rw [← hwx]
+  refine ⟨hw, ?_⟩
+  have hw' : w - S.generator w = w - z := by
+    have h1 : w - S.generator w = x - z := by
+      have := hweq
+      simpa using this
+    rw [← hwx] at h1
+    exact h1
+  calc S.generator w = w - (w - S.generator w) := by abel
+    _ = w - (w - z) := by rw [hw']
+    _ = z := by abel
+
+
 end SymmetricContractionSemigroup
 
 end OSReconstruction
@@ -460,3 +750,7 @@ end OSReconstruction
 #print axioms OSReconstruction.SymmetricContractionSemigroup.memDomain_avg
 #print axioms OSReconstruction.SymmetricContractionSemigroup.tendsto_generator_avg
 #print axioms OSReconstruction.SymmetricContractionSemigroup.dense_domain
+#print axioms OSReconstruction.SymmetricContractionSemigroup.memDomain_resolvent
+#print axioms OSReconstruction.SymmetricContractionSemigroup.resolvent_surjective
+#print axioms OSReconstruction.SymmetricContractionSemigroup.norm_le_resolvent_apply
+#print axioms OSReconstruction.SymmetricContractionSemigroup.generator_closed_seq
