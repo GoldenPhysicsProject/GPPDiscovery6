@@ -1,7 +1,8 @@
 # Millennium formalizing batches (2026-12-15)
 
 Filed for Turbo audit (batches 1-2 on 2026-12-15, batches 3-4 and 6 on
-2026-12-16); **not banked**.
+2026-12-16); batches 1-6 audited PASS per piece at filed scope
+(Turbo, 2026-12-16); **nothing banked**.
 This is reading-vs-production infrastructure / obstruction bookkeeping,
 **not prize progress**: small proved pieces and one numerical diagnostic
 that separate what a Gram/positivity reading can certify from what still
@@ -18,9 +19,8 @@ has to be produced.
   certifies index `±1`; index at least 2 forces at least `4×` the
   target determinant (positive-target case). Reading can audit
   saturation; it does not manufacture the missing witnesses.
-- `K3-saturation-test-design.md` — design only, no computation run:
-  use the saturation lemma to audit produced divisor classes on a
-  singular K3 against the discriminant target.
+- `K3-saturation-test-design.md` — original design note (batch 1);
+  superseded by the two filed calibrations in batches 3-4 and 6.
 - `os_reconstruction/` — abstract Osterwalder–Schrader GNS skeleton
   (batch 1) plus step 2 (batch 2, below).
 - `kappa_N/` — numerical diagnostic only; batch 1 float64
@@ -110,9 +110,7 @@ rerun byte-identical. Tools sharper; not prize progress.
 
 ## Status labels
 
-- Lean: batch 1 three files and batch 2 three files
-  (`OSReconstruction.lean`, `TransferMatrixGap.lean`,
-  `NavierStokesScaling.lean`) compile targeted on Lean v4.35.0,
+- Lean: all batch 1-6 Lean files compile targeted on Lean v4.35.0,
   standard-three axioms (`propext`, `Classical.choice`, `Quot.sound`),
   no `sorry`, no `native_decide`, no bare `import Mathlib`. Targeted
   compile only, not a GPPVerify root build.
