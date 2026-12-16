@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-BSD saturation audit with nontrivial Sha (local numerical scratch, not filed).
+BSD saturation audit with nontrivial Sha (numerical audit instrument).
 
 Companion to ../bsd_saturation/ (389a1, Sha = 1).  Here |Sha| > 1, so the
 audit ratio for produced points of index m in the Mordell-Weil lattice is
@@ -123,7 +123,7 @@ def audit(name, special, omega, reg, tamagawa, torsion):
 
 
 def main():
-    print("BSD saturation audit, nontrivial Sha (numerical only, not filed)")
+    print("BSD saturation audit, nontrivial Sha (numerical only)")
     print("ratio for index-m production = m^2/|Sha| under BSD\n")
 
     # ---- example 1: rank 0, degenerate but clean
