@@ -68,7 +68,7 @@ has to be produced.
 
 - `SaturationIndexConverse.lean` — saturation criterion both ways:
   Gram determinant equals index squared times target determinant;
-  index 1 iff determinants match.
+  index 1 iff determinants match (converse needs `G.det != 0`).
 - `k3_saturation/k3_saturation_step2.py` + log + updated README —
   five glue classes halve the index 32 -> 16 -> 8 -> 4 -> 2 -> 1;
   produced lattice equals `NS(X)` on the calibration example.
@@ -121,5 +121,5 @@ rerun byte-identical. Tools sharper; not prize progress.
   `python3 kappa_N/kappa_mp.py` and
   `KAPPA_NMAX=64 python3 kappa_N/kappa_mp.py 0.8 0.9 1.0`;
   compare against the filed logs.
-- K3 note: design only; discriminant value still to be pinned from a
-  cited source before any computation.
+- K3: two calibrations filed (batches 3-4 disc -16 index 32 -> 1;
+  batch 6 disc -32 index 32 -> 8); rho/disc are labelled inputs.
