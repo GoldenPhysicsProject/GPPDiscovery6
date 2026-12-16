@@ -7,7 +7,7 @@ import Mathlib.Topology.Algebra.Order.Group
 /-!
 # OS step 3: contraction semigroup → symmetric dissipative generator
 
-Filed 2026-12-16 for Turbo audit (Millennium batch 3); not banked.
+Filed 2026-12-16 for Turbo audit (Millennium batches 3-4; step 4 dense domain in batch 4); not banked.
 
 Mathlib survey (v4.35): the finite-dimensional spectral theorem for
 self-adjoint operators exists (`LinearMap.IsSymmetric.diagonalization`,
@@ -244,6 +244,209 @@ theorem neg_generator_symmetric_positive {x y : E}
   · rw [inner_neg_left]
     exact neg_nonneg.mpr (S.generator_dissipative hx)
 
+/-! ## Step 4 (2026-12-16, batch 4): domain density via averaging
+
+The averaging (Yosida-style) approximants
+`avg h x = h⁻¹ • ∫ s in 0..h, T s x` lie in the generator domain for
+`h > 0`, with `G (avg h x) = h⁻¹ • (T h x - x)`, and `avg h x → x` as
+`h ↓ 0`. Hence the generator domain is dense. This closes the
+domain-density gap named in step 3. It needs `[CompleteSpace E]`
+(the Bochner integral of the orbit and commutation of `T t` with it);
+in OS reconstruction `E` is the GNS Hilbert space, which is complete.
+Still not proved: closedness / self-adjointness of `G` (Stone /
+Hille–Yosida), and derivation of `T` itself from time translations
+on the GNS space. -/
+
+/-- Orbit of `x` extended to real time by freezing at `0` for `s ≤ 0`,
+so interval integrals over `ℝ` apply. -/
+noncomputable def orbit (x : E) (s : ℝ) : E :=
+  S.T (Real.toNNReal s) x
+
+theorem orbit_of_nonneg {s : ℝ} (hs : 0 ≤ s) (x : E) :
+    S.orbit x s = S.T (⟨s, hs⟩ : ℝ≥0) x := by
+  unfold orbit
+  congr 2
+  exact Real.toNNReal_of_nonneg hs
+
+theorem orbit_zero (x : E) : S.orbit x 0 = x := by
+  rw [S.orbit_of_nonneg le_rfl]
+  exact S.T_zero_apply x
+
+theorem continuous_orbit (x : E) : Continuous (S.orbit x) := by
+  unfold orbit
+  exact (S.strong_continuous x).comp continuous_real_toNNReal
+
+theorem T_orbit {s : ℝ} (hs : 0 ≤ s) (t : ℝ≥0) (x : E) :
+    S.T t (S.orbit x s) = S.orbit x (s + (t : ℝ)) := by
+  unfold orbit
+  have h : Real.toNNReal (s + (t : ℝ)) = t + Real.toNNReal s := by
+    apply NNReal.eq
+    have e1 : ((Real.toNNReal (s + (t : ℝ)) : ℝ≥0) : ℝ) = s + (t : ℝ) :=
+      Real.coe_toNNReal _ (add_nonneg hs t.2)
+    have e2 : ((Real.toNNReal s : ℝ≥0) : ℝ) = s :=
+      Real.coe_toNNReal _ hs
+    simp [e1, e2, add_comm]
+  rw [h, S.T_add_apply]
+
+/-- Averaging approximant `h⁻¹ ∫₀ʰ T s x ds`. -/
+noncomputable def avg (h : ℝ≥0) (x : E) : E :=
+  (h : ℝ)⁻¹ • ∫ s in (0 : ℝ)..(h : ℝ), S.orbit x s
+
+variable [CompleteSpace E]
+
+/-- Generic fact: averages of a continuous function over `[a, a+t]`
+converge to the value at `a` as `t ↓ 0`. -/
+theorem tendsto_average {f : ℝ → E} (hf : Continuous f) (a : ℝ) :
+    Tendsto (fun t : ℝ≥0 => (t : ℝ)⁻¹ • ∫ s in a..a + (t : ℝ), f s)
+      (nhdsWithin 0 (Set.Ioi 0)) (𝓝 (f a)) := by
+  rw [Metric.tendsto_nhdsWithin_nhds]
+  intro ε hε
+  obtain ⟨δ, hδ, hδ'⟩ := (Metric.continuousAt_iff.mp hf.continuousAt) (ε / 2)
+    (by linarith)
+  refine ⟨δ, hδ, fun {t} ht hdist => ?_⟩
+  simp only [Set.mem_Ioi] at ht
+  have ht' : (0 : ℝ) < t := by exact_mod_cast ht
+  have htδ : (t : ℝ) < δ := by
+    have : dist t 0 = (t : ℝ) := by
+      rw [NNReal.dist_eq]; simp
+    rwa [this] at hdist
+  have hsub : (t : ℝ)⁻¹ • (∫ s in a..a + (t : ℝ), f s) - f a
+      = (t : ℝ)⁻¹ • ∫ s in a..a + (t : ℝ), (f s - f a) := by
+    rw [intervalIntegral.integral_sub (hf.intervalIntegrable _ _)
+      (continuous_const.intervalIntegrable _ _)]
+    rw [intervalIntegral.integral_const]
+    simp [smul_sub, smul_smul, ht'.ne']
+  rw [dist_eq_norm, hsub, norm_smul, Real.norm_eq_abs,
+    abs_of_pos (inv_pos.mpr ht')]
+  calc (t : ℝ)⁻¹ * ‖∫ s in a..a + (t : ℝ), (f s - f a)‖
+      ≤ (t : ℝ)⁻¹ * ((ε / 2) * |(a + (t : ℝ)) - a|) := by
+        apply mul_le_mul_of_nonneg_left _ (inv_nonneg.mpr ht'.le)
+        apply intervalIntegral.norm_integral_le_of_norm_le_const
+        intro s hs
+        rw [Set.uIoc_of_le (by linarith : a ≤ a + (t : ℝ))] at hs
+        have hs1 : a ≤ s := le_of_lt hs.1
+        have hs2 : s ≤ a + (t : ℝ) := hs.2
+        have hdist' : dist s a < δ := by
+          rw [Real.dist_eq, abs_of_nonneg (by linarith : (0:ℝ) ≤ s - a)]
+          linarith
+        have := hδ' hdist'
+        rw [dist_eq_norm] at this
+        exact le_of_lt this
+    _ = ε / 2 := by
+        rw [add_sub_cancel_left, abs_of_pos ht']
+        field_simp
+    _ < ε := by linarith
+
+/-- Averaging approximants converge back to `x`. -/
+theorem tendsto_avg (x : E) :
+    Tendsto (fun h : ℝ≥0 => S.avg h x) (nhdsWithin 0 (Set.Ioi 0)) (𝓝 x) := by
+  have h := tendsto_average (S.continuous_orbit x) 0
+  rw [S.orbit_zero] at h
+  simpa [avg] using h
+
+
+/-- `T t` commutes with the interval integral of the orbit
+(Bochner integral commutation, using completeness). -/
+theorem T_integral_orbit (t : ℝ≥0) (x : E) (a b : ℝ) :
+    S.T t (∫ s in a..b, S.orbit x s) = ∫ s in a..b, S.T t (S.orbit x s) := by
+  unfold intervalIntegral
+  rw [map_sub]
+  congr 1 <;>
+    exact ((S.T t).integral_comp_comm
+      ((S.continuous_orbit x).integrableOn_Ioc)).symm
+
+/-- Averaging approximants lie in the generator domain, with
+`G (avg h x) = h⁻¹ • (T h x - x)`. -/
+theorem memDomain_avg {h : ℝ≥0} (hh : 0 < h) (x : E) :
+    S.MemDomain (S.avg h x)
+      ∧ S.generator (S.avg h x) = (h : ℝ)⁻¹ • (S.T h x - x) := by
+  have hh' : (0 : ℝ) < h := by exact_mod_cast hh
+  have hquot : ∀ t : ℝ≥0, S.diffQuot (S.avg h x) t
+      = (h : ℝ)⁻¹ • ((t : ℝ)⁻¹ • (∫ s in (h : ℝ)..(h : ℝ) + (t : ℝ), S.orbit x s)
+          - (t : ℝ)⁻¹ • (∫ s in (0 : ℝ)..(0 : ℝ) + (t : ℝ), S.orbit x s)) := by
+    intro t
+    have hT : S.T t (S.avg h x)
+        = (h : ℝ)⁻¹ • ∫ s in (t : ℝ)..(h : ℝ) + (t : ℝ), S.orbit x s := by
+      unfold avg
+      rw [map_smul, S.T_integral_orbit]
+      congr 1
+      trans ∫ s in (0 : ℝ)..(h : ℝ), S.orbit x (s + (t : ℝ))
+      · apply intervalIntegral.integral_congr
+        intro s hs
+        rw [Set.uIcc_of_le hh'.le] at hs
+        exact S.T_orbit hs.1 t x
+      · rw [intervalIntegral.integral_comp_add_right]
+        simp
+    have hdiff : S.T t (S.avg h x) - S.avg h x
+        = (h : ℝ)⁻¹ • ((∫ s in (h : ℝ)..(h : ℝ) + (t : ℝ), S.orbit x s)
+            - ∫ s in (0 : ℝ)..(0 : ℝ) + (t : ℝ), S.orbit x s) := by
+      rw [hT]
+      unfold avg
+      rw [← smul_sub]
+      congr 1
+      have hint : ∀ a b : ℝ, IntervalIntegrable (S.orbit x) MeasureTheory.volume a b :=
+        fun a b => (S.continuous_orbit x).intervalIntegrable a b
+      have h1 : (∫ s in (0:ℝ)..(h:ℝ), S.orbit x s)
+          + ∫ s in (h:ℝ)..(h:ℝ) + (t:ℝ), S.orbit x s
+          = ∫ s in (0:ℝ)..(h:ℝ) + (t:ℝ), S.orbit x s :=
+        intervalIntegral.integral_add_adjacent_intervals (hint _ _) (hint _ _)
+      have h2 : (∫ s in (0:ℝ)..(0:ℝ) + (t:ℝ), S.orbit x s)
+          + ∫ s in (t:ℝ)..(h:ℝ) + (t:ℝ), S.orbit x s
+          = ∫ s in (0:ℝ)..(h:ℝ) + (t:ℝ), S.orbit x s := by
+        have := intervalIntegral.integral_add_adjacent_intervals
+          (f := S.orbit x) (hint 0 (t : ℝ)) (hint (t : ℝ) ((h : ℝ) + t))
+        simpa using this
+      rw [sub_eq_sub_iff_add_eq_add,
+        add_comm (∫ s in (t:ℝ)..(h:ℝ) + (t:ℝ), S.orbit x s), h2,
+        add_comm (∫ s in (h:ℝ)..(h:ℝ) + (t:ℝ), S.orbit x s), h1]
+    unfold diffQuot
+    rw [hdiff]
+    simp only [smul_sub, smul_smul, mul_comm ((h : ℝ)⁻¹) ((t : ℝ)⁻¹)]
+  have hlim : Tendsto (S.diffQuot (S.avg h x)) (nhdsWithin 0 (Set.Ioi 0))
+      (𝓝 ((h : ℝ)⁻¹ • (S.T h x - x))) := by
+    rw [funext hquot]
+    have h1 := tendsto_average (S.continuous_orbit x) (h : ℝ)
+    rw [S.orbit_of_nonneg hh'.le] at h1
+    have hnn : (⟨(h : ℝ), hh'.le⟩ : ℝ≥0) = h := NNReal.eq rfl
+    rw [hnn] at h1
+    have h2 := tendsto_average (S.continuous_orbit x) 0
+    rw [S.orbit_zero] at h2
+    exact (tendsto_const_nhds (x := (h : ℝ)⁻¹)).smul (h1.sub h2)
+  exact ⟨⟨_, hlim⟩, S.generator_eq_of_tendsto hlim⟩
+
+/-- On the domain, `G (avg h x) → G x` as `h ↓ 0`: the approximants
+converge in graph norm. -/
+theorem tendsto_generator_avg {x : E} (hx : S.MemDomain x) :
+    Tendsto (fun h : ℝ≥0 => S.generator (S.avg h x))
+      (nhdsWithin 0 (Set.Ioi 0)) (𝓝 (S.generator x)) := by
+  apply Tendsto.congr' _ (S.tendsto_diffQuot_generator hx)
+  filter_upwards [self_mem_nhdsWithin] with h hh
+  simp only [Set.mem_Ioi] at hh
+  rw [(S.memDomain_avg hh x).2]
+  rfl
+
+/-- Headline step 4: the generator domain is dense. -/
+theorem dense_domain : Dense {x : E | S.MemDomain x} := by
+  intro x
+  have hseq : Tendsto (fun n : ℕ => S.avg (Real.toNNReal ((n + 1 : ℝ)⁻¹)) x)
+      atTop (𝓝 x) := by
+    apply (S.tendsto_avg x).comp
+    apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
+    · have h1 : Tendsto (fun n : ℕ => (n + 1 : ℝ)⁻¹) atTop (𝓝 0) := by
+        simpa [one_div] using tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
+      have h2 : Tendsto (fun n : ℕ => Real.toNNReal ((n + 1 : ℝ)⁻¹))
+          atTop (𝓝 0) :=
+        by simpa using tendsto_real_toNNReal h1
+      exact h2
+    · filter_upwards with n
+      show Real.toNNReal ((n + 1 : ℝ)⁻¹) ∈ Set.Ioi 0
+      simp only [Set.mem_Ioi]
+      exact Real.toNNReal_pos.mpr (inv_pos.mpr (by positivity : (0 : ℝ) < n + 1))
+  apply mem_closure_of_tendsto hseq
+  filter_upwards with n
+  exact (S.memDomain_avg (Real.toNNReal_pos.mpr (inv_pos.mpr (by positivity : (0 : ℝ) < n + 1))) x).1
+
+
 end SymmetricContractionSemigroup
 
 end OSReconstruction
@@ -253,3 +456,7 @@ end OSReconstruction
 #print axioms OSReconstruction.SymmetricContractionSemigroup.generator_dissipative
 #print axioms OSReconstruction.SymmetricContractionSemigroup.memDomain_T
 #print axioms OSReconstruction.SymmetricContractionSemigroup.neg_generator_symmetric_positive
+#print axioms OSReconstruction.SymmetricContractionSemigroup.tendsto_avg
+#print axioms OSReconstruction.SymmetricContractionSemigroup.memDomain_avg
+#print axioms OSReconstruction.SymmetricContractionSemigroup.tendsto_generator_avg
+#print axioms OSReconstruction.SymmetricContractionSemigroup.dense_domain
