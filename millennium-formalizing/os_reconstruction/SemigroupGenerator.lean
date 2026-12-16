@@ -35,8 +35,9 @@ the OS time-translation step by hand:
   conclusion `H ≥ 0` at generator level); `T s` preserves the domain and
   commutes with `G`.
 
-Honest scope / gaps: this does **not** prove the domain is dense, `G` is
-closed, or `G` is self-adjoint (essential self-adjointness / Stone /
+Scope note (updated steps 4-5): domain density, resolvent surjectivity,
+and sequential closedness are proved below; self-adjointness of `G`
+is not proved (essential self-adjointness / Stone /
 Hille–Yosida are the hard analytic content and are absent from Mathlib).
 No Hamiltonian is constructed as a self-adjoint operator, no spectral
 theorem in infinite dimensions, no mass gap. What is earned: the exact
