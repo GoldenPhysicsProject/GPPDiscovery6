@@ -1,7 +1,8 @@
 # OS reconstruction skeleton (2026-12-15)
 
-Filed 2026-12-15 for Turbo audit (batch 1 skeleton; step 2 in batch 2,
-same day); not banked. One file: `OSReconstruction.lean` (557 lines).
+Filed for Turbo audit (batch 1 skeleton and step 2 in batch 2,
+2026-12-15; step 3 generator and ghost-pole falsifier in batch 3,
+2026-12-16); not banked.
 
 ## Compile
 
@@ -128,9 +129,9 @@ Gaps / honesty:
   `C*`-identity. Those are bookkeeping, not obstructions.
 - Still no semigroup/Hamiltonian, cluster, or gap (see gaps above).
 
-## Step 3 (2026-12-15, local only, not filed)
+## Step 3 (filed 2026-12-16, batch 3)
 
-`SemigroupGenerator.lean` (255 lines): contraction semigroup → generator.
+`SemigroupGenerator.lean` (253 lines): contraction semigroup → generator.
 Mathlib v4.35 survey: finite-dimensional spectral theorem and Banach-algebra
 `exp` exist; no Stone theorem, no Hille–Yosida, no C₀-semigroup generator
 theory. Formalized by hand: `SymmetricContractionSemigroup` (T 0 = 1,
@@ -141,3 +142,11 @@ T s preserves domain and commutes with G. Compiles targeted v4.35,
 standard-three axioms, no sorry. Gaps: domain density, closedness,
 self-adjointness (Stone/Hille–Yosida), infinite-dimensional spectral
 theorem, mass gap — none claimed.
+
+## Ghost-pole falsifier (filed 2026-12-16, batch 3)
+
+`GhostPoleFalsifier.lean` (134 lines): for a two-pole exponential kernel
+with distinct rates, the reflected form splits as a sum of squares, one
+per pole; an explicit witness annihilating one mode shows reflection
+positivity forces both residues nonnegative. Two-pole finite falsifier
+only; no general spectral measure, continuum OS axiom, or mass-gap claim.
