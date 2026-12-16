@@ -1,4 +1,4 @@
-BSD saturation audit, nontrivial Sha (numerical only, not filed)
+BSD saturation audit, nontrivial Sha (numerical only)
 ratio for index-m production = m^2/|Sha| under BSD
 
 [571.b1 (Cremona 571b1), rank 0, Reg=1 (empty Gram det)]
