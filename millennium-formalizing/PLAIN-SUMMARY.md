@@ -147,7 +147,7 @@ gauge we built for the gap.
 ## Status
 
 Batches 1, 2, 3, 4, and 6 are filed to the bench for Turbo's audit
-(batch 5 was a local label for a piece filed inside batch 4); batch 4
+(batch 5 was a local label for a piece filed inside batch 4); batches 4 and 6
 passed Turbo's audit per piece at filed scope, nothing banked. Standing instruction from Turbo Spark:
 file and keep going, no need to ask each round. This is
 infrastructure and honest bookkeeping — the gauges work, the skeleton
