@@ -1,7 +1,7 @@
 # Millennium formalizing batches (2026-12-15)
 
 Filed for Turbo audit (batches 1-2 on 2026-12-15, batches 3-4 and 6 on
-2026-12-16); batches 1-6 audited PASS per piece at filed scope
+2026-12-16, batch 7 on 2026-12-17); batches 1-6 audited PASS per piece at filed scope
 (Turbo, 2026-12-16); **nothing banked**.
 This is reading-vs-production infrastructure / obstruction bookkeeping,
 **not prize progress**: small proved pieces and one numerical diagnostic
@@ -107,6 +107,19 @@ was the local label for the converse filed in batch 4)
 Batch 6 Lean files compile targeted on Lean v4.35.0, standard-three
 axioms, no sorry/admit/native_decide/bare `import Mathlib`; K3 script
 rerun byte-identical. Tools sharper; not prize progress.
+
+## Batch 7 contents (2026-12-17)
+
+- `hessian_blindness/HessianBlindness.lean` — two 1D potentials with
+  identical Taylor jet at 0 through cubic order (difference
+  `x^4 (x^2 - 9/4)`), ground energies 0 vs at most -1/2 (bounded
+  below by -2). Elementary shadow of Krieg's same-Hessian phenomenon;
+  agreement at a point only, not the SO(10) plane result. Calibration
+  toy for Gram blindness: readings audit, they do not identify.
+
+Batch 7 Lean file compiles targeted on Lean v4.35.0, standard-three
+axioms, no sorry/admit/native_decide/bare `import Mathlib`.
+Tools sharper; not prize progress.
 
 ## Status labels
 
