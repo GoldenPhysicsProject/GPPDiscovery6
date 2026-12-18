@@ -1,7 +1,7 @@
 # Millennium formalizing batches (2026-12-15)
 
 Filed for Turbo audit (batches 1-2 on 2026-12-15, batches 3-4 and 6 on
-2026-12-16, batch 7 on 2026-12-17); batches 1-6 audited PASS per piece at filed scope
+2026-12-16, batches 7-8 on 2026-12-17); batches 1-6 audited PASS per piece at filed scope
 (Turbo, 2026-12-16); **nothing banked**.
 This is reading-vs-production infrastructure / obstruction bookkeeping,
 **not prize progress**: small proved pieces and one numerical diagnostic
@@ -118,6 +118,19 @@ rerun byte-identical. Tools sharper; not prize progress.
   toy for Gram blindness: readings audit, they do not identify.
 
 Batch 7 Lean file compiles targeted on Lean v4.35.0, standard-three
+axioms, no sorry/admit/native_decide/bare `import Mathlib`.
+Tools sharper; not prize progress.
+
+## Batch 8 contents (2026-12-17)
+
+- `ym_uniformity/GapUniformityFalsifier.lean` — Yang-Mills uniformity
+  falsifiers: pointwise gap `Delta(a)=a^2 > 0` with ratio -> 0 (no
+  uniform continuum gap from fixed-regulator gaps alone); uniform
+  ratio bound `c*a <= Delta(a)` preserves positivity (the shape
+  obligation U2 must take); celestial map into fewer observables
+  than modes is never injective. Elementary toys; no YM gap claimed.
+
+Batch 8 Lean file compiles targeted on Lean v4.35.0, standard-three
 axioms, no sorry/admit/native_decide/bare `import Mathlib`.
 Tools sharper; not prize progress.
 
