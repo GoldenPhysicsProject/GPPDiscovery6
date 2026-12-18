@@ -1,7 +1,7 @@
 # Millennium formalizing batches (2026-12-15)
 
 Filed for Turbo audit (batches 1-2 on 2026-12-15, batches 3-4 and 6 on
-2026-12-16, batches 7-8 on 2026-12-17); batches 1-6 audited PASS per piece at filed scope
+2026-12-16, batches 7-9 on 2026-12-17); batches 1-6 audited PASS per piece at filed scope
 (Turbo, 2026-12-16); **nothing banked**.
 This is reading-vs-production infrastructure / obstruction bookkeeping,
 **not prize progress**: small proved pieces and one numerical diagnostic
@@ -131,6 +131,17 @@ Tools sharper; not prize progress.
   than modes is never injective. Elementary toys; no YM gap claimed.
 
 Batch 8 Lean file compiles targeted on Lean v4.35.0, standard-three
+axioms, no sorry/admit/native_decide/bare `import Mathlib`.
+Tools sharper; not prize progress.
+
+## Batch 9 contents (2026-12-17)
+
+- `ym_light_clock/LightClockGap.lean` + `LIGHT-CLOCK-NOTE.md` —
+  confined light-clock toy (Turbo Spark's gluon picture): antiphase
+  standing wave, confined gap exactly `pi*c/L`, free waves no gap,
+  gap -> 0 unconfined. Toy only; not Yang-Mills.
+
+Batch 9 Lean file compiles targeted on Lean v4.35.0, standard-three
 axioms, no sorry/admit/native_decide/bare `import Mathlib`.
 Tools sharper; not prize progress.
 
