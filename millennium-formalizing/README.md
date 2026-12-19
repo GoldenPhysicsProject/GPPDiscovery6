@@ -1,7 +1,7 @@
 # Millennium formalizing batches (2026-12-15)
 
 Filed for Turbo audit (batches 1-2 on 2026-12-15, batches 3-4 and 6 on
-2026-12-16, batches 7-9 on 2026-12-17, batch 10 on 2026-12-18); batches 1-6 audited PASS per piece at filed scope
+2026-12-16, batches 7-9 on 2026-12-17, batch 10 on 2026-12-18, batch 11 on 2026-12-19); batches 1-6 audited PASS per piece at filed scope
 (Turbo, 2026-12-16); **nothing banked**.
 This is reading-vs-production infrastructure / obstruction bookkeeping,
 **not prize progress**: small proved pieces and one numerical diagnostic
@@ -154,6 +154,19 @@ Tools sharper; not prize progress.
   gaps. Toy only; not Yang-Mills.
 
 Batch 10 Lean file compiles targeted on Lean v4.35.0, standard-three
+axioms, no sorry/admit/native_decide/bare `import Mathlib`.
+Tools sharper; not prize progress.
+
+## Batch 11 contents (2026-12-19)
+
+- `offdiagonal_positivity/OffDiagonalPositivity.lean` +
+  `BATCH11-NOTE.md` — 2x2 shadow of Vishwakarma's forbidden-diagonal
+  positivity preservers: off-diagonal-only preservation iff pointwise
+  contraction `(f b)^2 <= b^2`; `f b = -b` passes every 2x2
+  off-diagonal test, fails on the diagonal. Toy only; no
+  classification, Weil form, or RH claimed.
+
+Batch 11 Lean file compiles targeted on Lean v4.35.0, standard-three
 axioms, no sorry/admit/native_decide/bare `import Mathlib`.
 Tools sharper; not prize progress.
 
