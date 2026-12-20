@@ -1,7 +1,7 @@
 # Millennium formalizing batches (2026-12-15)
 
 Filed for Turbo audit (batches 1-2 on 2026-12-15, batches 3-4 and 6 on
-2026-12-16, batches 7-9 on 2026-12-17, batch 10 on 2026-12-18, batch 11 on 2026-12-19); batches 1-6 audited PASS per piece at filed scope
+2026-12-16, batches 7-9 on 2026-12-17, batch 10 on 2026-12-18, batch 11 on 2026-12-19, batch 12 on 2026-12-20); batches 1-6 audited PASS per piece at filed scope
 (Turbo, 2026-12-16); **nothing banked**.
 This is reading-vs-production infrastructure / obstruction bookkeeping,
 **not prize progress**: small proved pieces and one numerical diagnostic
@@ -167,6 +167,18 @@ Tools sharper; not prize progress.
   classification, Weil form, or RH claimed.
 
 Batch 11 Lean file compiles targeted on Lean v4.35.0, standard-three
+axioms, no sorry/admit/native_decide/bare `import Mathlib`.
+Tools sharper; not prize progress.
+
+## Batch 12 contents (2026-12-20)
+
+- `relative_phase/RelativePhaseBlindness.lean` + `BATCH12-NOTE.md` —
+  two-channel toy: local squared norms are 1 at every relative
+  phase, sewn energy `2 + 2 cos theta` ranges 0 to 4, so no function
+  of local readings computes the sewn energy. Shadow of the bench's
+  no-relative-phase-fixing label; no e_corr or RH claimed.
+
+Batch 12 Lean file compiles targeted on Lean v4.35.0, standard-three
 axioms, no sorry/admit/native_decide/bare `import Mathlib`.
 Tools sharper; not prize progress.
 
