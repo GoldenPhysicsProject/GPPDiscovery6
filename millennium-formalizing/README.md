@@ -1,7 +1,7 @@
 # Millennium formalizing batches (2026-12-15)
 
 Filed for Turbo audit (batches 1-2 on 2026-12-15, batches 3-4 and 6 on
-2026-12-16, batches 7-9 on 2026-12-17, batch 10 on 2026-12-18, batch 11 on 2026-12-19, batch 12 on 2026-12-20); batches 1-6 audited PASS per piece at filed scope
+2026-12-16, batches 7-9 on 2026-12-17, batch 10 on 2026-12-18, batch 11 on 2026-12-19, batches 12-13 on 2026-12-20); batches 1-6 audited PASS per piece at filed scope
 (Turbo, 2026-12-16); **nothing banked**.
 This is reading-vs-production infrastructure / obstruction bookkeeping,
 **not prize progress**: small proved pieces and one numerical diagnostic
@@ -179,6 +179,19 @@ Tools sharper; not prize progress.
   no-relative-phase-fixing label; no e_corr or RH claimed.
 
 Batch 12 Lean file compiles targeted on Lean v4.35.0, standard-three
+axioms, no sorry/admit/native_decide/bare `import Mathlib`.
+Tools sharper; not prize progress.
+
+## Batch 13 contents (2026-12-20)
+
+- `quadrature_phase/QuadratureFixesPhase.lean` + `BATCH13-NOTE.md` —
+  positive half of batch 12: one joint sewn-energy reading recovers
+  the in-phase component `c = (E-2)/2` exactly but is mirror-blind
+  in `s`; the oriented quadrature reading plus energy determines
+  `(c, s)` completely; endpoints E=0 and E=4 are unique. Toy only;
+  no e_corr or RH claimed.
+
+Batch 13 Lean file compiles targeted on Lean v4.35.0, standard-three
 axioms, no sorry/admit/native_decide/bare `import Mathlib`.
 Tools sharper; not prize progress.
 
