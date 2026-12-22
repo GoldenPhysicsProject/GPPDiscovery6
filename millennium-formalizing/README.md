@@ -1,7 +1,7 @@
 # Millennium formalizing batches (2026-12-15)
 
 Filed for Turbo audit (batches 1-2 on 2026-12-15, batches 3-4 and 6 on
-2026-12-16, batches 7-9 on 2026-12-17, batch 10 on 2026-12-18, batch 11 on 2026-12-19, batches 12-14 on 2026-12-20, batches 15-16 on 2026-12-21, batches 17-18 on 2026-12-22); batches 1-6 audited PASS per piece at filed scope
+2026-12-16, batches 7-9 on 2026-12-17, batch 10 on 2026-12-18, batch 11 on 2026-12-19, batches 12-14 on 2026-12-20, batches 15-16 on 2026-12-21, batches 17-19 on 2026-12-22); batches 1-6 audited PASS per piece at filed scope
 (Turbo, 2026-12-16); **nothing banked**.
 This is reading-vs-production infrastructure / obstruction bookkeeping,
 **not prize progress**: small proved pieces and one numerical diagnostic
@@ -256,6 +256,18 @@ Tools sharper; not prize progress.
   claimed.
 
 Batch 18 Lean file compiles targeted on Lean v4.35.0, standard-three
+axioms, no sorry/admit/native_decide/bare `import Mathlib`.
+Tools sharper; not prize progress.
+
+## Batch 19 contents (2026-12-22)
+
+- `one_norm/OneNormKillsGhost.lean` + `BATCH19-NOTE.md` — square
+  product-check rivals classified exactly as the alternating
+  rescaling family (mirror is t = -1 inside a continuum); one norm
+  reading at one corner collapses it to exactly original or mirror,
+  same on a tree. Toy only; no e_corr or RH claimed.
+
+Batch 19 Lean file compiles targeted on Lean v4.35.0, standard-three
 axioms, no sorry/admit/native_decide/bare `import Mathlib`.
 Tools sharper; not prize progress.
 
