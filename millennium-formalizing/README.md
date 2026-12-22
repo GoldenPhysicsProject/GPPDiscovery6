@@ -1,7 +1,7 @@
 # Millennium formalizing batches (2026-12-15)
 
 Filed for Turbo audit (batches 1-2 on 2026-12-15, batches 3-4 and 6 on
-2026-12-16, batches 7-9 on 2026-12-17, batch 10 on 2026-12-18, batch 11 on 2026-12-19, batches 12-14 on 2026-12-20, batches 15-16 on 2026-12-21, batch 17 on 2026-12-22); batches 1-6 audited PASS per piece at filed scope
+2026-12-16, batches 7-9 on 2026-12-17, batch 10 on 2026-12-18, batch 11 on 2026-12-19, batches 12-14 on 2026-12-20, batches 15-16 on 2026-12-21, batches 17-18 on 2026-12-22); batches 1-6 audited PASS per piece at filed scope
 (Turbo, 2026-12-16); **nothing banked**.
 This is reading-vs-production infrastructure / obstruction bookkeeping,
 **not prize progress**: small proved pieces and one numerical diagnostic
@@ -244,6 +244,18 @@ Tools sharper; not prize progress.
   e_corr or RH claimed.
 
 Batch 17 Lean file compiles targeted on Lean v4.35.0, standard-three
+axioms, no sorry/admit/native_decide/bare `import Mathlib`.
+Tools sharper; not prize progress.
+
+## Batch 18 contents (2026-12-22)
+
+- `odd_cycle/OddCycleKillsGhost.lean` + `BATCH18-NOTE.md` — a cycle
+  is not enough, it must be odd: square product checks leave an
+  alternating scaling ghost; one diagonal check kills it, leaving
+  exactly original or global mirror. Toy only; no e_corr or RH
+  claimed.
+
+Batch 18 Lean file compiles targeted on Lean v4.35.0, standard-three
 axioms, no sorry/admit/native_decide/bare `import Mathlib`.
 Tools sharper; not prize progress.
 
